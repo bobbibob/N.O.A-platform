@@ -1,0 +1,378 @@
+{
+ "main_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+ "main_title": "координатор",
+ "sessions": [
+  {
+   "id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "title": "координатор",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "claude",
+   "icon_id": "62dbc33f-6d8d-44f5-bff8-b1a42aae6512",
+   "main": true,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa05sod5rnso4uu0n78nfftpu",
+   "title": "Android-приложение координатора",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa015klr02wj3724nta50gtzx",
+   "title": "Артур — новый VPS",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa0635epm2rlmzn55dwy8f882",
+   "title": "Наш сайт: чаты и модели",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_chat_70b4b93f65974ed5b4383c42800c58c1",
+   "title": "Чат 3 окт., 01:31",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa05tgmgiin5tivdhqxb945bc",
+   "title": "Тест генерации на VPS",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa045mmcaatbsyjxbta8mt5sp",
+   "title": "Связь агентов и создание",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa03zq3o5fzyb8fac4t35043l",
+   "title": "Проверка интерфейса иконок",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa01fdam5t475uh9mzq1cwhz2",
+   "title": "Дикторы второго видео",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa017vjjsd5ugjj4nfykz26dg",
+   "title": "Проверка китайского дубляжа",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa04wmg5bq5b22lie6lw0xlxj",
+   "title": "Инвентаризация переноса Android",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa04n1kq2ubioajaspwl5zugo",
+   "title": "Озвучка канала отдельным агентом",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_agent_main_noa0722905d97dd992a53b136ca85180",
+   "title": "медиа-агент",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_agent_main_noa0d6803e5828e4c586fa6fd44ef1a8",
+   "title": "связной · второй VPS",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa01sioipqxee7k79l18q715v",
+   "title": "Поиск skills для соцсетей",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa03zvwxx9ljcfplm7i024qte",
+   "title": "Установить OmniRoute с HTTPS",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa02e08spjo3ucl9cyyz68il9",
+   "title": "Координатор социальных каналов",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa0m6h9vhzz7bt8xzbx043mkb",
+   "title": "Раздел задач в вебе",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_agent_main_noa00ce09213dbbb53a0a518d5805c0f",
+   "title": "Кира — skills/MCP архитектура",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_agent_main_noa00f5d4cab3c8546b12402751a0e7a",
+   "title": "Гриша — YouTube/Google Ads",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_agent_main_noa07aa08020e15ad4ec32d2a4638b29",
+   "title": "Инга — Instagram/Facebook/Meta Ads",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_agent_main_noa09a066895a200557f74c50a0e5124",
+   "title": "Архивариус",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa01a19v9s3gnh4r8lu4nsh5g",
+   "title": "Настроить постоянного Архивариуса",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa03wqey7o6gxsb40v1vo3wh5",
+   "title": "Создание файла stream-probe.txt",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa02o5svzmjv3rf0lijnjnrcg",
+   "title": "Привет — приветствие",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa01b2r9n20o3nn5ai8wpsv7o",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa03jovsyrffh7paa38on8kud",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa029membjtkpsnmbed2h45kx",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa0jezukp8siaddqcy4d0hzyy",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa02p05fhcpxzp8x9lj59geuk",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa0lqx4wtpnvgwxrx5kf4fouh",
+   "title": "Новый чат",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa03qkjanogix42b38yzutws2",
+   "title": "Finish both Android apps",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa01f5o9ryzm24exqwmhv7fjg",
+   "title": "Finish second server",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa04sdb9oofutqxevirwkuds4",
+   "title": "Finish first web",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa04slje2cjbnv93z18ovk8qm",
+   "title": "Исправить терминал",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa05w5wtvyyytge7vq8xn3esh",
+   "title": "Исправить JSON чата",
+   "kind": "subagent",
+   "parent_id": "ses_noa05xit6qvs2lsiri0sjyky03",
+   "parent_title": "координатор",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false
+  },
+  {
+   "id": "ses_noa03215fznh73eiuadgs1qjcm",
+   "title": "Олег · совместимость терминала",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa04fsmwzvu023r4b71a7t36t",
+   "title": "Илья · исправление чата",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa021tuv0ulgta5tmrn33yke9",
+   "title": "ведущий · Android и push",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_noa048s4ir80q6fwo6xwyh2mv9",
+   "title": "Роман · OpenCode + Claude Code",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "opencode",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa056r03rkha9jafw1f2dd8ne",
+   "title": "Дозорный · контроль координатора",
+   "kind": "chat",
+   "main": false
+  },
+  {
+   "id": "ses_agent_main_noa01096f382f902ac33f3227e7545c2",
+   "title": "Тест миграции (Роман)",
+   "kind": "agent",
+   "status": "idle",
+   "engine": "claude",
+   "main": false,
+   "isAgentMain": true
+  },
+  {
+   "id": "ses_noa0z1l2dqc3fjcdlpgaqgbcg6",
+   "title": "probe-models",
+   "kind": "chat",
+   "main": false
+  }
+ ]
+}

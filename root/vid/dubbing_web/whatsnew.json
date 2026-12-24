@@ -1,0 +1,11 @@
+[
+  {
+    "id": "whatsnew-59-1",
+    "version": "59.1.0",
+    "title": "Что нового: Júlia Platform",
+    "text": "Гео-тема, плавающий чат, полный паритет серверов",
+    "mandatory": true,
+    "html": "/presentation/whatsnew-59.html",
+    "at": "2026-10-22T05:00:00.000Z"
+  }
+]

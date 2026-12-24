@@ -1,0 +1,19 @@
+[Unit]
+Description=Novus Ordo Agentum web application
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/noa/dubbing_web
+ExecStart=/usr/bin/node /opt/noa/dubbing_web/server.mjs
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

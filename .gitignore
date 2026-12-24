@@ -1,0 +1,29 @@
+# зависимости и сборка
+node_modules/
+dist/
+build/
+*.tgz
+*.tar.gz
+# данные и состояние установки (не код)
+data/
+**/data/
+*.db
+*.sqlite
+*.sqlite3
+# секреты и локальные настройки
+.env
+.env.*
+*.pem
+*.key
+config.local.json
+secrets*.json
+# логи, бэкапы, временные файлы
+*.log
+logs/
+*.bak
+*.bak*
+*.orig
+*.swp
+*~
+.DS_Store
+Thumbs.db

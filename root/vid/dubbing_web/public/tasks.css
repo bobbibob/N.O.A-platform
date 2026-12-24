@@ -1,0 +1,62 @@
+/* Tasks drawer styles */
+.tasks-section{margin:0;border:0;padding:0;background:none}
+.tasks-filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.tasks-filter button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:10px;font-size:12px;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.tasks-filter button:hover{background:var(--soft);border-color:var(--green)}
+.tasks-filter button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+.tasks-filter button:focus-visible{outline:3px solid #a1bd8b;outline-offset:3px}
+.tasks-list{display:flex;flex-direction:column;gap:10px}
+.task-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 6px #14231c12}
+.task-card.blocked{border-color:#d89e4a;box-shadow:0 2px 6px #d89e4a22}
+.task-card.completed{border-color:#2c6045;box-shadow:0 2px 6px #2c60451a}
+.task-card.preparing{border-color:#728077}
+.task-card.running{border-color:#2c6045}
+.task-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.task-title{flex:1;font-weight:600;font-size:14px;line-height:1.35}
+.task-badges{display:flex;gap:6px;flex-shrink:0}
+.task-badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.task-badge.status{text-transform:capitalize}
+.task-badge.scope{background:var(--soft);color:var(--muted);font-weight:500}
+.task-badge.status.preparing{background:#e8ece8;color:#4a5a4a}
+.task-badge.status.running{background:#dff3e6;color:#2c6045}
+.task-badge.status.blocked{background:#fdf3e0;color:#9e6b1a}
+.task-badge.status.completed{background:#dff3e6;color:#2c6045}
+.task-badge.stale-warn{background:#fdf3e0;color:#9e6b1a}
+.task-badge.stale-critical{background:#fdeaea;color:#a23b3b}
+.task-meta{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.task-meta span{display:flex;align-items:center;gap:4px}
+.task-executor::before{content:"👤"}
+.task-executor{cursor:pointer;border-radius:6px}
+.task-executor:hover{color:var(--green)}
+.task-executor:focus-visible{outline:2px solid #a1bd8b;outline-offset:2px}
+.task-scope::before{content:"📍"}
+.task-updated::before{content:"🕒"}
+.task-description{font-size:13px;color:var(--ink);line-height:1.5;margin:6px 0;white-space:pre-wrap}
+.task-desc-wrap{margin:6px 0}
+.task-desc-summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1.5;padding:4px 8px;border-radius:6px;background:var(--soft);border:1px solid var(--line);user-select:none;list-style:none}
+.task-desc-summary::-webkit-details-marker{display:none}
+.task-desc-summary::before{content:"▸";font-size:10px;color:var(--green);transition:transform .15s;flex-shrink:0}
+.task-desc-wrap[open] .task-desc-summary::before{transform:rotate(90deg)}
+.task-desc-summary:focus-visible{outline:3px solid #a1bd8b;outline-offset:2px}
+.task-desc-wrap:not([open]) .task-description{display:none}
+.task-desc-wrap[open] .task-description{animation:desc-open .15s ease-out}
+@keyframes desc-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .task-desc-summary{font-size:12px;padding:3px 6px}
+}
+.task-result,.task-blocker{font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;margin-top:6px}
+.task-result{background:#f0f4ed;color:#2c6045;border:1px solid #d1e4ce}
+.task-blocker{background:#fef3e2;color:#9e6b1a;border:1px solid #f2d8a8}
+.task-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.task-links a{font-size:11px;color:var(--green);text-decoration:none;border:1px solid var(--green);padding:4px 10px;border-radius:8px;transition:background .12s,color .12s}
+.task-links a:hover{background:var(--green);color:white}
+.task-empty{color:var(--muted);text-align:center;padding:24px}
+@media(max-width:600px){
+  .tasks-filter{justify-content:center}
+  .task-card{padding:12px}
+  .task-header{flex-wrap:wrap}
+  .task-title{width:100%}
+  .task-badges{flex-wrap:wrap}
+}
+/* Banner render rules (overall bar, group rows, items, cover/play buttons, cover viewer) moved to
+   task-banner.css (#45 unification, shared with chat.js's pinned banner and public-task.js). */

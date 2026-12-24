@@ -1,0 +1,257 @@
+/* Visual skin «brazilpasport» (#102, task-board #70, owner) — additive skin next to the default look,
+   independent from the «Матрица» page theme (#66) and the light/dark appearance palette.
+   Scoped to html[data-visual-skin="brazilpasport"]; hardcoded colours for the landing showcase above,
+   plus (below, #99/#104 panel-chrome fix) --paper/--ink/--line/--soft/--surface/--accent-ink overrides
+   so the chat/drawer/agent-tree/forms repaint too — those vars are otherwise undefined for this variant.
+   Never redefines --green/--muted — those stay the hero's own, which this theme never paints.
+   Explicitly never touches: .hero, .hero-agents, #page-matrix, #page-theme-toggle, logo markup
+   (.platform-logo, .platform-logo-link, #platform-logo-home, #platform-logo-3d, .nolg, .nolg-wrap, .nolg-fallback). */
+
+html[data-theme="brazilpasport"],
+html[data-visual-skin="brazilpasport"] {
+  background-color: #faf6ea;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg opacity='0.06'%3E%3Cpath d='M160 40 L280 160 L160 280 L40 160 Z' fill='none' stroke='%23c9a227' stroke-width='1.5'/%3E%3Ccircle cx='160' cy='250' r='5' fill='%23c9a227'/%3E%3Ccircle cx='160' cy='90' r='5' fill='%23c9a227'/%3E%3Ccircle cx='220' cy='160' r='5' fill='%23c9a227'/%3E%3Ccircle cx='105' cy='140' r='5' fill='%23c9a227'/%3E%3Ccircle cx='168' cy='222' r='3.5' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.6' stroke-opacity='0.16'%3E%3Ccircle cx='28' cy='28' r='14'/%3E%3Ccircle cx='35' cy='28' r='14'/%3E%3Ccircle cx='31.5' cy='34.1' r='14'/%3E%3Ccircle cx='24.5' cy='34.1' r='14'/%3E%3Ccircle cx='21' cy='28' r='14'/%3E%3Ccircle cx='24.5' cy='21.9' r='14'/%3E%3Ccircle cx='31.5' cy='21.9' r='14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px, 56px 56px;
+  background-position: center 15%, 0 0;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed, fixed;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"],
+html[data-visual-skin="brazilpasport"][data-mode="dark"] {
+  background-color: #0d2f22;
+  background-image:
+    linear-gradient(160deg, #0d2f22, #071a13),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg opacity='0.06'%3E%3Cpath d='M160 40 L280 160 L160 280 L40 160 Z' fill='none' stroke='%23c9a227' stroke-width='1.5'/%3E%3Ccircle cx='160' cy='250' r='5' fill='%23c9a227'/%3E%3Ccircle cx='160' cy='90' r='5' fill='%23c9a227'/%3E%3Ccircle cx='220' cy='160' r='5' fill='%23c9a227'/%3E%3Ccircle cx='105' cy='140' r='5' fill='%23c9a227'/%3E%3Ccircle cx='168' cy='222' r='3.5' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.6' stroke-opacity='0.18'%3E%3Ccircle cx='28' cy='28' r='14'/%3E%3Ccircle cx='35' cy='28' r='14'/%3E%3Ccircle cx='31.5' cy='34.1' r='14'/%3E%3Ccircle cx='24.5' cy='34.1' r='14'/%3E%3Ccircle cx='21' cy='28' r='14'/%3E%3Ccircle cx='24.5' cy='21.9' r='14'/%3E%3Ccircle cx='31.5' cy='21.9' r='14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 420px 420px, 56px 56px;
+  background-position: 0 0, center 15%, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, fixed;
+}
+
+html[data-theme="brazilpasport"] body,
+html[data-visual-skin="brazilpasport"] body {
+  background: transparent;
+}
+
+
+html[data-theme="brazilpasport"] .topbar ,
+html[data-visual-skin="brazilpasport"] .topbar {
+  border-bottom: 3px solid #c9a227;
+}
+
+html[data-theme="brazilpasport"] .video-card ,
+html[data-visual-skin="brazilpasport"] .video-card {
+  background: #faf6ea;
+  border: 1px solid #c9a227;
+  box-shadow: 0 1px 0 rgba(13, 47, 34, .08);
+}
+
+html[data-theme="brazilpasport"] .video-number ,
+html[data-visual-skin="brazilpasport"] .video-number {
+  background: #0d2f22;
+  color: #f7e8b0;
+}
+
+html[data-theme="brazilpasport"] .primary ,
+html[data-visual-skin="brazilpasport"] .primary {
+  background: #0d2f22;
+  border-color: #0d2f22;
+  color: #f7e8b0;
+}
+
+html[data-theme="brazilpasport"] .primary:hover ,
+html[data-visual-skin="brazilpasport"] .primary:hover {
+  background: #123c2b;
+}
+
+html[data-theme="brazilpasport"] .policy ,
+html[data-visual-skin="brazilpasport"] .policy {
+  background: #faf6ea;
+  border: 1px solid #c9a227;
+}
+
+html[data-theme="brazilpasport"] .policy h2 ,
+html[data-visual-skin="brazilpasport"] .policy h2 {
+  color: #0d2f22;
+}
+
+html[data-theme="brazilpasport"] footer ,
+html[data-visual-skin="brazilpasport"] footer {
+  border-top-color: #c9a227;
+}
+
+/* Тёмный вариант (#99/#104): та же золото/зелёная палитра, фон и текст инвертированы
+   под тёмный режим — применяется вместе с общим тумблером data-mode="dark". */
+
+html[data-theme="brazilpasport"][data-mode="dark"] .video-card ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .video-card {
+  background: #0d2f22;
+  border-color: #c9a227;
+  color: #f7e8b0;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .video-number ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .video-number {
+  background: #071a13;
+  color: #e3bf3f;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .primary ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .primary {
+  background: #c9a227;
+  border-color: #c9a227;
+  color: #0d2f22;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .primary:hover ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .primary:hover {
+  background: #ddb94a;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .policy ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .policy {
+  background: #0d2f22;
+  border-color: #c9a227;
+  color: #f7e8b0;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .policy h2 ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .policy h2 {
+  color: #e3bf3f;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] footer ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] footer {
+  border-top-color: #c9a227;
+}
+
+/* Каркас панели (#99/#104/#66/#67/#70, уточнение координатора через Зама 25.10): та же логика,
+   что в geo-theme.css — перекрашиваем --paper/--ink/--line/--soft/--surface/--accent-ink
+   для чата/шторки/списка агентов/форм, не только лендинг. --green/--muted не трогаем. */
+
+html[data-theme="brazilpasport"] ,
+html[data-visual-skin="brazilpasport"] {
+  --paper: #faf6ea !important;
+  --ink: #0d2f22 !important;
+  --line: #c9a227 !important;
+  --soft: #f3ecd4 !important;
+  --surface: #f6efdd !important;
+  --accent-ink: #f7e8b0 !important;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] {
+  --paper: #0d2f22 !important;
+  --ink: #f7e8b0 !important;
+  --line: #c9a227 !important;
+  --soft: #123c2b !important;
+  --surface: #0f3527 !important;
+  --accent-ink: #f7e8b0 !important;
+}
+
+/* «Пустой глаз» (#99/#102 шаг2): .agent-tree красит себя в --eye-base (agents.css:8),
+   которая без переопределения падает на почти-чёрный #010703 — по образцу matrix-page.css:110.
+   #102 шаг3 (координатор, 25 Oct 2026): раньше тут была плоская заливка без узора — тот самый
+   «кремовый фон без бразильского стиля», на который указала координатор. Теперь внутри карты —
+   тот же золотой ромб-розетка/решётка, что и на всей странице (строки 13-15 выше), но
+   мельче и без background-attachment:fixed (карта скроллится вместе с контентом, не с
+   вьюпортом), чтобы узоры читались, а лампы-узлы и нити сверху не перекрывались. */
+
+html[data-theme="brazilpasport"] .agent-tree ,
+html[data-visual-skin="brazilpasport"] .agent-tree {
+  --eye-base: #faf6ea !important;
+  background-color: #faf6ea !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg opacity='0.07'%3E%3Cpath d='M160 40 L280 160 L160 280 L40 160 Z' fill='none' stroke='%23c9a227' stroke-width='1.5'/%3E%3Ccircle cx='160' cy='250' r='5' fill='%23c9a227'/%3E%3Ccircle cx='160' cy='90' r='5' fill='%23c9a227'/%3E%3Ccircle cx='220' cy='160' r='5' fill='%23c9a227'/%3E%3Ccircle cx='105' cy='140' r='5' fill='%23c9a227'/%3E%3Ccircle cx='168' cy='222' r='3.5' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.6' stroke-opacity='0.1'%3E%3Ccircle cx='28' cy='28' r='14'/%3E%3Ccircle cx='35' cy='28' r='14'/%3E%3Ccircle cx='31.5' cy='34.1' r='14'/%3E%3Ccircle cx='24.5' cy='34.1' r='14'/%3E%3Ccircle cx='21' cy='28' r='14'/%3E%3Ccircle cx='24.5' cy='21.9' r='14'/%3E%3Ccircle cx='31.5' cy='21.9' r='14'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 220px 220px, 40px 40px !important;
+  background-position: center 22%, 0 0 !important;
+  background-repeat: no-repeat, repeat !important;
+  background-attachment: scroll, scroll !important;
+  border-color: #c9a227;
+  box-shadow: inset 0 0 40px rgba(201, 162, 39, .12), 0 1px 6px rgba(13, 47, 34, .18);
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .agent-tree ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .agent-tree {
+  --eye-base: #0d2f22 !important;
+  background-color: #0d2f22 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg opacity='0.2'%3E%3Cpath d='M160 40 L280 160 L160 280 L40 160 Z' fill='none' stroke='%23d9b94a' stroke-width='1.5'/%3E%3Ccircle cx='160' cy='250' r='5' fill='%23d9b94a'/%3E%3Ccircle cx='160' cy='90' r='5' fill='%23d9b94a'/%3E%3Ccircle cx='220' cy='160' r='5' fill='%23d9b94a'/%3E%3Ccircle cx='105' cy='140' r='5' fill='%23d9b94a'/%3E%3Ccircle cx='168' cy='222' r='3.5' fill='%23d9b94a'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d9b94a' stroke-width='0.6' stroke-opacity='0.2'%3E%3Ccircle cx='28' cy='28' r='14'/%3E%3Ccircle cx='35' cy='28' r='14'/%3E%3Ccircle cx='31.5' cy='34.1' r='14'/%3E%3Ccircle cx='24.5' cy='34.1' r='14'/%3E%3Ccircle cx='21' cy='28' r='14'/%3E%3Ccircle cx='24.5' cy='21.9' r='14'/%3E%3Ccircle cx='31.5' cy='21.9' r='14'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 220px 220px, 40px 40px !important;
+  background-position: center 22%, 0 0 !important;
+  background-repeat: no-repeat, repeat !important;
+  background-attachment: scroll, scroll !important;
+  border-color: #d9b94a;
+  box-shadow: inset 0 0 40px rgba(217, 185, 74, .16), 0 1px 6px rgba(0, 0, 0, .4);
+}
+
+html[data-theme="brazilpasport"] .chat-messages ,
+html[data-visual-skin="brazilpasport"] .chat-messages {
+  background: #f3ecd4 !important;
+}
+
+html[data-theme="brazilpasport"] input,
+html[data-visual-skin="brazilpasport"] input,
+html[data-theme="brazilpasport"] select ,
+html[data-visual-skin="brazilpasport"] select {
+  background: #ffffff !important;
+  border-color: #c9a227 !important;
+}
+
+html[data-theme="brazilpasport"] .chat-form textarea ,
+html[data-visual-skin="brazilpasport"] .chat-form textarea {
+  background: #ffffff !important;
+  border-color: #c9a227 !important;
+}
+
+html[data-theme="brazilpasport"] .login-panel form ,
+html[data-visual-skin="brazilpasport"] .login-panel form {
+  background: #faf6ea !important;
+  border: 1px solid #c9a227 !important;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .chat-messages ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .chat-messages {
+  background: #123c2b !important;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] input,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] input,
+html[data-theme="brazilpasport"][data-mode="dark"] select ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] select {
+  background: #071a13 !important;
+  border-color: #c9a227 !important;
+  color: #f7e8b0 !important;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .chat-form textarea ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .chat-form textarea {
+  background: #071a13 !important;
+  border-color: #c9a227 !important;
+  color: #f7e8b0 !important;
+}
+
+html[data-theme="brazilpasport"][data-mode="dark"] .login-panel form ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .login-panel form {
+  background: #0d2f22 !important;
+  border: 1px solid #c9a227 !important;
+}
+
+/* #102 dark-contrast fix (ведущий/координатор 25.10.2026): шапка/заголовок в dark нечитаемы (тёмный текст на тёмно-зелёном).
+   Аддитивный color-only блок, вне строк 10-30, не трогает .hero/.hero-agents структуру, лого, #page-matrix, #page-theme-toggle. */
+html[data-theme="brazilpasport"][data-mode="dark"] .topbar-button ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .topbar-button ,
+html[data-theme="brazilpasport"][data-mode="dark"] .hero-agents .eyebrow ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .hero-agents .eyebrow ,
+html[data-theme="brazilpasport"][data-mode="dark"] .hero-agents h1 ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .hero-agents h1 ,
+html[data-theme="brazilpasport"][data-mode="dark"] .hero-agents h1 span ,
+html[data-visual-skin="brazilpasport"][data-mode="dark"] .hero-agents h1 span {
+  color: #f7e8b0 !important;
+}

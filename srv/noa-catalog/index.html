@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог модулей — Novus Ordo Agentum</title>
+<script src="/matrix-page.js?v=6"></script><script src="/brazilpasport-theme.js?v=1"></script>
+<script>(function(){var r=document.documentElement,v='matrix',m=true;try{v=localStorage.getItem('noa-theme-variant')||'matrix';m=localStorage.getItem('noa-theme-mode')!=='light'}catch(e){}
+if(['matrix','geo','brazilpasport'].indexOf(v)<0)v='matrix';r.dataset.theme=v;if(v==='matrix'){m=r.dataset.pageTheme!=='light'}else{r.dataset.pageTheme=v}
+r.dataset.mode=m?'dark':'light';if(window.noaVisualSkin)window.noaVisualSkin.set(v==='brazilpasport'?'brazilpasport':'default')})()</script>
+<link rel="stylesheet" href="/style.css?v=1793042986"><link rel="stylesheet" href="/geo-theme.css?v=1793042986"><link rel="stylesheet" href="/matrix-page.css?v=1793042986"><link rel="stylesheet" href="/brazilpasport-theme.css?v=1793042986"><link rel="stylesheet" href="catalog.css?v=1793042986"></head>
+<body>
+<!-- Platform logo (owner, 6 Oct 2026): mandatory, do not change or hide (/opt/noa/brand). -->
+<header class="noa-cat-top"><a href="/" aria-label="Novus Ordo Agentum — главная"><img class="noa-cat-logo" src="/logo-seal.svg?v=2" width="48" height="48" alt="Novus Ordo Agentum"></a>
+<nav><a href="/">← В студию</a><a href="/modules/">Модули</a></nav></header>
+<main class="noa-cat">
+<h1>Каталог</h1>
+<div class="noa-cat-tabs" role="tablist" aria-label="Разделы каталога"><button class="noa-cat-tab" role="tab" type="button" data-t="modules" aria-selected="true">🧩 Модули<small id="n-m"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="top" aria-selected="false">⭐ ТОП модулей</button><button class="noa-cat-tab" role="tab" type="button" data-t="updates" aria-selected="false">🔄 Обновления<small id="n-u" class="noa-cat-badge" hidden></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="themes" aria-selected="false">🎨 Темы<small id="n-t"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="agents" aria-selected="false">🤖 Агенты<small id="n-a"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="nets" aria-selected="false">🕸️ Сети агентов<small id="n-n"></small></button></div>
+<p class="noa-cat-sub" id="sub">Модули для работы с ИИ: агенты, промпты, токены, данные и контроль качества. Модули из каталога не экспортируются.</p>
+<div class="noa-cat-tools"><input id="q" type="search" placeholder="Поиск по названию и описанию" aria-label="Поиск"></div>
+<div id="chips" class="noa-cat-chips" role="group" aria-label="Категории"></div><p id="count" class="noa-cat-count"></p>
+<div id="list" class="noa-cat-grid"></div><p id="status" class="noa-cat-status" role="status"></p>
+</main><script src="catalog.js?v=1793043500"></script></body></html>

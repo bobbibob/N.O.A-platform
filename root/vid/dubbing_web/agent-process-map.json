@@ -1,0 +1,30 @@
+{
+  "comment": "Agent executors outside chat turns (agent-processes.mjs). Paths only, no secrets.",
+  "sessionIdFiles": {
+    "/opt/noa/claude-checklist-logs/daniel-claude.session-id": "ses_agent_main_noa0722905d97dd992a53b136ca85180",
+    "/opt/noa/claude-checklist-queue/roman.session-id": "ses_noa048s4ir80q6fwo6xwyh2mv9",
+    "/opt/noa/claude-checklist-queue/marina.session-id": "ses_agent_main_noa0d6803e5828e4c586fa6fd44ef1a8",
+    "/opt/noa/claude-checklist-logs/archivist-builder.session-id": "ses_agent_main_noa09a066895a200557f74c50a0e5124"
+  },
+  "paths": {
+    "ses_agent_main_noa0722905d97dd992a53b136ca85180": ["/tmp/daniil-work", "/tmp/opencode/kiv5"]
+  },
+  "ignore_comment": "Services, not work (координатор 13.12): cmdline substrings, >= 8 chars; the process and its children do not make an agent busy. Scheduled waits: export NOA_IDLE_JOB=1 instead.",
+  "ignore": [
+    "agent-mw73czbc-70ea31/ml/mlapi.py callback-server",
+    "agent-mw73czbc-70ea31/ml/notify_server.py",
+    "coleta_loop.sh",
+    "k8_orders.sh",
+    "agent-mwb8tn8v-3a377b/raf/Rali_keepalive_guard.sh",
+    "agent-mwb8tn8v-3a377b/raf/ali_keepalive.py",
+    "agent-mwb8tn8v-3a377b/raf/proxy",
+    "agent-mwb8tn8v-3a377b/raf/vnc/",
+    "agent-mwb8tn8v-3a377b/raf/chrome-profile-roberto",
+    "agent-mwb8tn8v-3a377b/raf/health_alert.py",
+    "agent-mwb8tn8v-3a377b/raf/ali_autorevive.py",
+    "agent-mwb8tn8v-3a377b/raf/ali_continue_once.py",
+    "agent-mwb8tn8v-3a377b/raf/timur_autorevive.py",
+    "agent-mwb8tn8v-3a377b/raf/timur_ping_once.py",
+    "wb-ceny-akcii/jobs-1213.sh"
+  ]
+}

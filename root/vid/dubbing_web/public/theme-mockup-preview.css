@@ -1,0 +1,28 @@
+body { margin:0; padding:24px; background:#1a1a1a; font-family:system-ui,sans-serif; }
+h1 { color:#fff; font-size:16px; margin:0 0 16px; }
+.grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+.cell { border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+.cell-frame { width:100%; height:236px; border:0; display:block; }
+.cell-label { color:#ccc; font-size:12px; text-align:center; margin:8px 0 4px; font-family:system-ui,sans-serif; }
+.topbar { height:36px; display:flex; align-items:center; padding:0 12px; font-size:13px; background:#f3f3f3; }
+.video-card { margin:10px; padding:10px; border-radius:6px; font-size:12px; background:#fff; }
+.video-number { display:inline-block; width:22px; height:22px; border-radius:50%; text-align:center; line-height:22px; font-size:11px; margin-right:6px; }
+.primary { display:inline-block; padding:6px 12px; border-radius:6px; font-size:12px; border:1px solid; margin-top:6px; }
+.policy { margin:10px; padding:10px; border-radius:6px; font-size:11px; }
+.policy h2 { font-size:12px; margin:0 0 4px; }
+/* Матрица: нет своего CSS-оверлея (рисуется движком matrix-page.js), условная статическая палитра для макета */
+/* 12.11 (Ревизор, P3): заголовок был чёрным на чёрном — светлый текст и тёмный фон ячейки */
+.mock-matrix, .mock-matrix-dark { background:#050a05; }
+.mock-matrix-dark { background:#000; }
+.mock-matrix .topbar { background:#0a0f0a; border-bottom:3px solid #1fae4b; color:#d6ffe0; }
+.mock-matrix .video-card { background:#0d150d; border:1px solid #1fae4b; color:#b8f2c9; }
+.mock-matrix .video-number { background:#1fae4b; color:#031006; }
+.mock-matrix .primary { background:#1fae4b; border-color:#1fae4b; color:#031006; }
+.mock-matrix .policy { background:#0d150d; border:1px solid #1fae4b; color:#b8f2c9; }
+.mock-matrix .policy h2 { color:#1fae4b; }
+.mock-matrix-dark .topbar { background:#000; border-bottom:3px solid #0e6b2c; color:#9fe8b4; }
+.mock-matrix-dark .video-card { background:#050a05; border:1px solid #0e6b2c; color:#7fcf99; }
+.mock-matrix-dark .video-number { background:#0e6b2c; color:#000; }
+.mock-matrix-dark .primary { background:#0e6b2c; border-color:#0e6b2c; color:#000; }
+.mock-matrix-dark .policy { background:#050a05; border:1px solid #0e6b2c; color:#7fcf99; }
+.mock-matrix-dark .policy h2 { color:#7fcf99; }

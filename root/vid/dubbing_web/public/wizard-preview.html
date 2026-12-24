@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Превью: мастер создания агента (не рабочая версия)</title>
+<style>
+  :root{
+    --bg:#15181c; --panel:#1e2228; --border:#2c313a; --text:#e6e8eb;
+    --muted:#8d97a3; --accent:#4f8cff; --accent2:#2bb673; --warn:#e0a83a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  .banner{background:var(--warn);color:#201a05;text-align:center;padding:8px 12px;font-size:13px;font-weight:600;}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px;}
+  h1{font-size:19px;margin:0 0 4px;}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 24px;}
+  .steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap;}
+  .step-dot{flex:1;min-width:60px;text-align:center;padding:7px 4px;border-radius:8px;background:var(--panel);border:1px solid var(--border);font-size:11px;color:var(--muted);cursor:pointer;}
+  .step-dot.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  .step-dot.done{color:var(--accent2);border-color:var(--accent2);}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .panel h2{font-size:15px;margin:0 0 14px;}
+  .field{margin-bottom:14px;}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;}
+  input,select,textarea{width:100%;background:#12151a;border:1px solid var(--border);border-radius:7px;color:var(--text);padding:9px 10px;font-size:13.5px;}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px;}
+  .row2{display:flex;gap:10px;}
+  .row2>.field{flex:1;}
+  .nav{display:flex;justify-content:space-between;margin-top:20px;}
+  button{padding:9px 18px;border-radius:7px;border:1px solid var(--border);background:#262b33;color:var(--text);font-size:13px;cursor:pointer;}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button:disabled{opacity:.4;cursor:not-allowed;}
+  .summary{font-size:13px;line-height:1.7;}
+  .summary b{color:var(--muted);font-weight:500;}
+  .chip{display:inline-block;background:#262b33;border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:11.5px;margin:2px 3px 0 0;}
+  .chip.on{background:rgba(43,182,115,.15);border-color:var(--accent2);color:var(--accent2);}
+</style>
+</head>
+<body>
+<div class="banner">ПРЕВЬЮ — макет для обсуждения, ни с чем не связан, кнопки ничего не создают</div>
+<div class="wrap">
+  <h1>Создание агента</h1>
+  <p class="sub">6 шагов · 10 полей · решение о создании остаётся за человеком</p>
+
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+const steps = [
+  {
+    title: "1. Имя и зона",
+    render: () => `
+      <div class="row2">
+        <div class="field"><label>Буквенная пара (латиница)</label><input value="QX" maxlength="2"></div>
+        <div class="field"><label>Номер в зоне</label><input value="1" type="number" min="1"></div>
+      </div>
+      <div class="field"><label>Итоговое имя</label><input value="QX-1" disabled>
+        <div class="hint">Формируется автоматически: пара + номер. Если зона уже есть — буквы подставятся из существующего агента той же зоны, номер +1.</div>
+      </div>
+      <div class="field"><label>Зона / область</label>
+        <select><option>— новая зона —</option><option>dubbing</option><option>web_vps</option><option>android</option><option>RunPod (EO)</option></select>
+      </div>`
+  },
+  {
+    title: "2. Движок и проект",
+    render: () => `
+      <div class="field"><label>Движок</label>
+        <select><option>Claude Code</option><option>OpenCode</option></select>
+      </div>
+      <div class="field"><label>Рабочая папка / проект</label><input placeholder="/opt/noa/..."></div>
+      <div class="field"><label>Сервер</label>
+        <select><option>VPS1</option><option>VPS2</option></select>
+      </div>`
+  },
+  {
+    title: "3. Доступы (kit)",
+    render: () => `
+      <div class="field"><label>Набор прав (Архивариус kit)</label>
+        <div><span class="chip on">web_vps</span><span class="chip">dubbing</span><span class="chip">android</span><span class="chip">runpod</span><span class="chip">+ своя роль</span></div>
+        <div class="hint">Разрешённые/запрещённые пункты видны агенту через archivist consult, не редактируются здесь напрямую.</div>
+      </div>
+      <div class="field"><label>Запрещённые пункты (вручную, опционально)</label><input placeholder="например: k:elevenlabs-quota"></div>`
+  },
+  {
+    title: "4. Подчиняется",
+    render: () => `
+      <div class="field"><label>Подчиняется (reports_to)</label>
+        <select><option>Главный агент</option><option>Агент-разработчик</option><option>Агент-техник</option><option>— без куратора —</option></select>
+        <div class="hint">Кто получает вопросы/эскалации от нового агента и отвечает за него в докладах владельцу.</div>
+      </div>`
+  },
+  {
+    title: "5. Push-доступ",
+    render: () => `
+      <div class="field"><label>Может слать push напрямую владельцу</label>
+        <select><option>Нет (только через куратора)</option><option>Да, но только важное/срочное</option></select>
+      </div>
+      <div class="field"><label>Дополнительные адресаты push</label><input placeholder="необязательно"></div>`
+  },
+  {
+    title: "6. Статус и подтверждение",
+    render: () => `
+      <div class="field"><label>Статус при создании</label>
+        <select><option>Активен</option><option>На паузе (не считается в лимите сессий)</option></select>
+      </div>
+      <div class="summary">
+        <b>Имя:</b> QX-1 &nbsp;·&nbsp; <b>Зона:</b> новая &nbsp;·&nbsp; <b>Движок:</b> Claude Code<br>
+        <b>Папка:</b> — не указана — &nbsp;·&nbsp; <b>Сервер:</b> VPS1<br>
+        <b>Kit:</b> web_vps &nbsp;·&nbsp; <b>Подчиняется:</b> Главный агент<br>
+        <b>Push владельцу:</b> нет &nbsp;·&nbsp; <b>Статус:</b> Активен
+        <div class="hint" style="margin-top:10px">Это сводка перед отправкой. Создание — отдельная кнопка, требует подтверждения.</div>
+      </div>`
+  }
+];
+let cur = 0;
+function renderSteps(){
+  document.getElementById('steps').innerHTML = steps.map((s,i)=>
+    `<div class="step-dot ${i===cur?'active':(i<cur?'done':'')}" data-i="${i}">${i+1}</div>`
+  ).join('');
+}
+function renderPanel(){
+  const s = steps[cur];
+  document.getElementById('panel').innerHTML = `<h2>${s.title}</h2>${s.render()}
+    <div class="nav">
+      <button ${cur===0?'disabled':''} data-nav="prev">Назад</button>
+      <button class="primary" data-nav="next">${cur===steps.length-1?'Создать (демо, не активно)':'Далее'}</button>
+    </div>`;
+}
+document.getElementById('steps').addEventListener('click', e=>{
+  const i = e.target.closest('.step-dot')?.dataset.i;
+  if(i!==undefined){ cur=+i; renderSteps(); renderPanel(); }
+});
+document.getElementById('panel').addEventListener('click', e=>{
+  const nav = e.target.dataset.nav;
+  if(nav==='next' && cur<steps.length-1){ cur++; renderSteps(); renderPanel(); }
+  else if(nav==='prev' && cur>0){ cur--; renderSteps(); renderPanel(); }
+  else if(nav==='next' && cur===steps.length-1){ alert('Демо-превью: создание здесь отключено.'); }
+});
+renderSteps(); renderPanel();
+</script>
+</body>
+</html>

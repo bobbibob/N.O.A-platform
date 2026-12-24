@@ -1,0 +1,8 @@
+# Конфиг gitleaks для N.O.A-platform: стандартные правила + исключение заведомо фальшивых тестовых строк.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "фальшивые секреты в тестах маскировки (agent-push.test.mjs)"
+regexTarget = "line"
+regexes = ['''^\s*'api_key: abcdef123456',\s*$''']

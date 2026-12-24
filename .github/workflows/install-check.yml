@@ -1,0 +1,49 @@
+name: install-check
+on:
+  push:
+    branches: [main]
+    paths: ['install.sh', 'install.command', 'install.ps1', 'Dockerfile', 'docker/**', '.github/workflows/install-check.yml']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Синтаксис и выбор режима
+        run: |
+          sh -n install.sh
+          bash -n install.command
+          sh install.sh t --target vps --ssh user@host --host example.org --dry-run
+          sh install.sh t --target local --dry-run
+      - name: Docker-установка (режим «этот компьютер») и ответ сайта
+        run: |
+          docker build -t noa-ci --build-arg NET=ci .
+          docker run -d --name noa-ci -p 127.0.0.1:3080:3080 noa-ci
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3080/ || true)
+            case "$code" in 200|301|302|401|403) echo "HTTP $code"; exit 0;; esac
+            sleep 2
+          done
+          docker logs noa-ci | tail -50; exit 1
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.command (синтаксис, выбор режима, dry-run)
+        run: |
+          bash -n install.command
+          sh -n install.sh
+          bash install.command --target vps --ssh user@host --host example.org --check
+          bash install.command --target local --check
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.ps1 (разбор, выбор режима, dry-run)
+        shell: powershell
+        run: |
+          $e = $null; [System.Management.Automation.Language.Parser]::ParseFile("$PWD\install.ps1", [ref]$null, [ref]$e) | Out-Null
+          if ($e) { $e; exit 1 }
+          .\install.ps1 -Target vps -Ssh user@host -HostName example.org -Check
+          .\install.ps1 -Target local -Check

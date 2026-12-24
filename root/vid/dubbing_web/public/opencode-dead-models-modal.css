@@ -1,0 +1,11 @@
+/* #59: диалог «Модель недоступна». Стиль по образцу .chat-dialog (chat.css) и .cover-viewer (task-banner.css): */
+/* тема --paper/--ink/--line/--muted/--green, без инлайн-style (CSP style-src 'self'). */
+
+.dead-model-dialog{width:min(420px,calc(100vw - 32px));padding:0;border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--paper);box-shadow:0 24px 80px #16261d33}
+.dead-model-dialog::backdrop{background:#14231cb3}
+.dead-model-dialog form{padding:20px 22px}
+.dead-model-text{margin:0 0 16px;font-size:14px;line-height:1.6}
+.dead-model-dialog menu{display:flex;justify-content:flex-end;gap:10px;margin:0;padding:0;list-style:none}
+.dead-model-dialog menu button{border-radius:20px;padding:8px 16px;font-size:13px;cursor:pointer}
+.dead-model-pick{border:1px solid var(--green);background:var(--green);color:#fff}
+.dead-model-dialog menu button[value="close"]{border:1px solid var(--line);background:transparent;color:var(--ink)}

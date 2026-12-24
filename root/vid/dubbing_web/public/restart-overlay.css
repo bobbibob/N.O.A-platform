@@ -1,0 +1,88 @@
+#restart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(10, 10, 16, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#restart-overlay[hidden] { display: none; }
+
+/* .noa-rs-host — та же печать в других местах (Ада 10.12: оверлей «генерация…» в студии контента /ml). */
+/* #90: animated seal for the restart overlay (asset: agent-mv5ofvvg-ae58c1/webassets/reload-seal.html).
+   Seal SVG markup above is byte-for-byte from the protected asset — only wrapped/animated here. */
+#restart-overlay .noa-rs-seal, .noa-rs-host .noa-rs-seal {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.86);
+  animation: noa-rs-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards, noa-rs-breathe 3.6s ease-in-out 1.6s infinite;
+}
+#restart-overlay .noa-rs-seal svg, .noa-rs-host .noa-rs-seal svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+#restart-overlay .noa-rs-seal::before, .noa-rs-host .noa-rs-seal::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 196, 154, 0.38), rgba(124, 196, 154, 0) 65%);
+  animation: noa-rs-glow 3.6s ease-in-out 1.2s infinite;
+  z-index: -1;
+  opacity: 0;
+}
+#restart-overlay .noa-rs-seal::after, .noa-rs-host .noa-rs-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 244, 214, 0.28) 50%, transparent 60%);
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  animation: noa-rs-sweep 4.2s ease-in-out 1.8s infinite;
+  pointer-events: none;
+}
+#restart-overlay .noa-rs-seal svg path[d^="M43 54"], .noa-rs-host .noa-rs-seal svg path[d^="M43 54"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: noa-rs-blink 5.4s ease-in-out 2s infinite;
+}
+#restart-overlay-text, .noa-rs-host .noa-rs-text {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: noa-rs-fade 1s ease 1.4s forwards;
+}
+.noa-rs-dots { display: inline-block; overflow: hidden; animation: noa-rs-dots 1.4s steps(4) infinite; }
+@keyframes noa-rs-in {
+  0% { opacity: 0; transform: scale(0.86); filter: brightness(0.5); }
+  60% { opacity: 1; filter: brightness(1.25); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+@keyframes noa-rs-breathe { 50% { transform: scale(1.035); } }
+@keyframes noa-rs-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes noa-rs-sweep { 0% { background-position: 130% 0; } 60%, 100% { background-position: -60% 0; } }
+@keyframes noa-rs-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.12); } }
+@keyframes noa-rs-fade { to { opacity: 1; } }
+@keyframes noa-rs-dots { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  #restart-overlay .noa-rs-seal, .noa-rs-host .noa-rs-seal,
+  #restart-overlay .noa-rs-seal::before, .noa-rs-host .noa-rs-seal::before,
+  #restart-overlay .noa-rs-seal::after, .noa-rs-host .noa-rs-seal::after,
+  #restart-overlay .noa-rs-seal svg path, .noa-rs-host .noa-rs-seal svg path,
+  #restart-overlay-text, .noa-rs-host .noa-rs-text,
+  .noa-rs-dots {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}

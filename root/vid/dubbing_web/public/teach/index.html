@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head>
+  <script src="/noa-migrate.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обучить агента — Novus Ordo Agentum</title>
+<script src="/matrix-page.js?v=6"></script><link rel="stylesheet" href="/matrix-page.css?v=7"><link rel="stylesheet" href="/teach.css"></head><body>
+<header class="topbar"><a class="tb" href="/" aria-label="Меню и чат" title="Меню">☰</a><a class="tl" href="/" aria-label="Главная — Novus Ordo Agentum" title="Главная"><img src="/logo-seal.svg" width="48" height="48" alt="Novus Ordo Agentum"></a><a class="tb tw" id="exitChat" href="/">← Выйти в чат</a></header>
+<script>(function(){var a=document.getElementById('exitChat');if(!a)return;fetch('/api/chat/sessions',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(function(r){return r.ok?r.json():null;}).then(function(data){if(data&&data.main_title)a.textContent='← Выйти в чат к '+data.main_title;}).catch(function(){});})();</script>
+<div class="hero"><canvas id="storm"></canvas><div class="flash" id="flash"></div>
+<div class="hero-in"><img src="/logo-seal.svg" alt="Novus Ordo Agentum">
+<div><div class="eyebrow"><span class="dot"></span>NOVUS ORDO AGENTUM</div><h1>Обучить агента</h1><p>Опиши задачу — модель составит навык, ты поправишь и сохранишь. Навыки лежат на сервере и копируются на Google Drive.</p></div></div></div>
+<main>
+<div class="tabs"><button id="tabT">Обучить</button><button id="tabS" class="alt">Навыки</button></div>
+<div class="card">
+<div id="pT"><div id="s1">
+<label>1. Чему научить агента?</label><textarea id="goal">Запускать, настраивать и вести рекламные кампании на Wildberries: анализировать карточку товара и составлять стратегию рекламы.</textarea>
+<label>2. Материал (по желанию): вставь текст инструкции, лога или прошлой сессии</label><textarea id="material">Источники:
+- сайт Wildberries и документация API (dev.wildberries.ru, раздел «Продвижение»)
+- YouTube: разборы рекламы на WB
+- Telegram-каналы селлеров
+- Rutube: обучающие видео по WB</textarea>
+<label>3. Что важно учесть</label><textarea id="hint">Не обещать рост продаж. Начинать с анализа карточки (фото, заголовок, цена, отзывы, остатки). Менять ставки постепенно. Считать ДРР и окупаемость до выводов. Ключи брать только из реальной статистики.</textarea>
+<label>4. Возможности агента для этой задачи</label>
+<div class="caps"><label><input type="checkbox" value="text" checked> текст</label><label><input type="checkbox" value="audio" checked> прослушивание</label><label><input type="checkbox" value="video" checked> просмотр видео</label></div>
+<button id="mk">Составить черновик</button>
+</div>
+<div id="s2" hidden>
+<label>5. Черновик навыка (можно править руками)</label><textarea id="draft"></textarea>
+<label>Что исправить в черновике (модель перепишет)</label><input id="note" placeholder="например: добавь шаг про даты">
+<button id="redo" class="alt">Переделать</button>
+<label>Имя навыка</label><input id="name" value="Реклама Wildberries">
+<label>Когда применять</label><input id="when" value="Когда просят запустить, настроить или разобрать рекламную кампанию на Wildberries либо проанализировать карточку товара.">
+
+<button id="save">Сохранить навык</button><button id="back" class="alt">Назад</button>
+</div>
+</div>
+<div id="pS" hidden><h3>Навыки на сервере</h3><div id="list">…</div>
+<a href="/api/teach/download-all"><button>Скачать все (tar.gz)</button></a><button id="sync" class="alt">Копировать на Google Drive</button>
+<pre id="view" hidden></pre></div>
+<div id="progw"><div id="prog" hidden><div class="bar"><i></i></div><div class="pl"><span id="ptxt"></span><span id="ptime"></span></div><button id="pcancel" class="alt" type="button">Отменить</button></div></div>
+<div id="msg"></div>
+</div>
+</main>
+<footer>Novus Ordo Agentum</footer>
+<script src="/agents.js" defer></script><script src="/teach.js" defer></script></body></html>

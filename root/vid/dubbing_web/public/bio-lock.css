@@ -1,0 +1,8 @@
+#bio-lock{position:fixed;left:0;right:0;bottom:0;top:88px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(8,12,18,.97);color:#e8eef7;text-align:center;padding:24px}
+#bio-lock[hidden]{display:none}
+#bio-lock .bio-icon{font-size:56px}
+#bio-lock button{font:inherit;padding:12px 22px;border-radius:24px;border:1px solid #6fcf97;background:transparent;color:#6fcf97}
+#bio-lock p{margin:0;max-width:320px}
+#bio-panel{position:fixed;right:8px;bottom:8px;z-index:30;max-width:min(320px,calc(100vw - 16px));background:rgba(10,14,22,.92);color:#e8eef7;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px;font-size:13px}
+#bio-panel summary{cursor:pointer}
+#bio-panel button{margin:4px 4px 0 0}

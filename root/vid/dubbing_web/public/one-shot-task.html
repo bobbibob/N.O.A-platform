@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head>
+  <script src="/noa-migrate.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Разовая задача</title>
+<link rel="stylesheet" href="/one-shot-task.css?v=1.5.0"></head>
+<body><main><header class="osk-top"><img class="osk-logo" src="/logo-seal.svg?v=2" width="48" height="48" alt="Novus Ordo Agentum"><h1>Разовая задача</h1></header>
+<details id="cfg" class="cfg"><summary>⚙ Настройки: модель по умолчанию</summary><p id="dcur">Не задана.</p><p>Выберите движок и модель в форме ниже, затем сохраните. Новые задания подставят её, для конкретного задания можно выбрать другую.</p><button type="button" id="dsave">Сохранить выбранную модель по умолчанию</button> <button type="button" id="dclear">Сбросить</button></details>
+<form id="f">
+<label for="engine">Движок</label><select id="engine" required></select>
+<label for="model">Модель</label><select id="model" required hidden></select><div class="mcombo" id="mcombo"><button type="button" id="mcur" class="mcur" aria-haspopup="listbox" aria-expanded="false">—</button><div id="mpanel" class="mpanel" hidden><input id="msearch" type="search" placeholder="Поиск модели…" autocomplete="off"><div id="mpick" class="mpick" role="listbox"></div></div></div>
+<label for="description">Описание задания</label><textarea id="description" required></textarea>
+<label for="notes">Особые уточнения</label><textarea id="notes"></textarea>
+<label for="report_to">Кому докладывать</label><select id="report_to"></select>
+<label for="subordinate_to">Кому подчиняется (можно несколько)</label><select id="subordinate_to" multiple></select>
+<button type="submit" id="go">Отправить задачу</button><button type="button" id="reset" hidden>Завершить и обнулить исполнителя</button>
+</form><div id="prog" class="prog" hidden><i></i></div><div id="st"></div><h2>История задач <small>(хранится 14 дней)</small></h2><ul id="hist"></ul></main><script src="/one-shot-task.js?v=1.5.2"></script></body></html>

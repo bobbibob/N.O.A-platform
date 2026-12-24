@@ -1,0 +1,85 @@
+/* #78/#115 (owner via Макс·MK-1): карта отделов — панель справа сверху, открывается кликом по
+   логотипу (#platform-logo-home). Сам поворот пирамиды-глаза встроен в модуль departments.js
+   (window.NOADepartments.select вызывает spin сам) — здесь только список и подсветка текущего. */
+#dept-map-panel{
+  position:fixed;
+  top:88px;
+  right:max(32px,calc((100vw - 1120px)/2));
+  z-index:38;
+  width:min(260px,calc(100vw - 32px));
+  max-height:min(420px,calc(100vh - 110px));
+  overflow:auto;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transform:translateY(-6px) scale(.98);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease;
+}
+#dept-map-panel.is-open{
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+}
+#dept-map-panel .dept-map-title{
+  font-weight:700;
+  color:var(--green);
+  font-size:.85em;
+  padding:2px 6px 6px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:2px;
+}
+#dept-map-panel .dept-map-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  text-align:left;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink);
+  border-radius:8px;
+  padding:7px 8px;
+  font:inherit;
+  font-size:.92em;
+  cursor:pointer;
+}
+#dept-map-panel .dept-map-item:hover{
+  background:var(--soft);
+  border-color:var(--line);
+}
+#dept-map-panel .dept-map-item.current{
+  background:var(--green);
+  color:var(--paper);
+  border-color:var(--green);
+  font-weight:600;
+}
+#dept-map-panel .dept-map-item .dept-map-head{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:.85em;
+}
+#dept-map-panel .dept-map-item.current .dept-map-head{
+  color:var(--paper);
+  opacity:.85;
+}
+#dept-map-panel .dept-map-empty{
+  color:var(--muted);
+  font-size:.9em;
+  padding:6px 8px;
+}
+
+@media (max-width:480px){
+  #dept-map-panel{
+    top:72px;
+    right:9px;
+    width:min(240px,calc(100vw - 18px));
+  }
+}

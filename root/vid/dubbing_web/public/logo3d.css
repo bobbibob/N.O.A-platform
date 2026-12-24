@@ -1,0 +1,64 @@
+/* Живой 3D-логотип «Novus Ordo Agentum» (решение владельца 6–8 окт 2026).
+   Печать не меняется: кольца + NOVUS ORDO AGENTUM + MMXXVI как сейчас.
+   Внутри — наш треугольник-сеть стал объёмной пирамидой; их две, БОК О БОК (не вложены);
+   каждая вращается на месте вокруг своей оси, в разные стороны и замирают на своих местах, око видно с обеих сторон.
+   Статичный <img> печати остаётся запасным слоем (логотип не прячется). */
+.nolg{position:relative;display:inline-block}
+.nolg.hdr{width:48px;height:48px;flex:0 0 48px;border-radius:50%;margin:0 8px 0 2px;vertical-align:middle}
+.nolg.lg{width:280px;height:280px}
+.nolg.md{width:132px;height:132px}
+.nolg .nolg-frame{position:absolute;inset:0;z-index:3;pointer-events:none}
+.nolg .nolg-scene{position:absolute;left:0;right:0;z-index:2;top:0;height:100%;display:flex;align-items:center;justify-content:center;perspective:720px;perspective-origin:50% 42%}
+.nolg .nolg-lift{display:flex}
+.nolg .nolg-pyr{position:relative;transform-style:preserve-3d;cursor:grab}
+.nolg .nolg-pyr.nolg-dragging{cursor:grabbing}
+.nolg.hdr .nolg-pyr{width:48px;height:48px}
+.nolg.lg  .nolg-pyr{width:280px;height:280px}
+.nolg.md  .nolg-pyr{width:132px;height:132px}
+.nolg .nolg-spin-out,.nolg .nolg-spin-in{position:absolute;inset:0}
+.nolg .nolg-spin-out{transform-style:preserve-3d;animation:nolgA 18s ease-in-out infinite}
+.nolg .nolg-spin-in{transform-style:preserve-3d;animation:nolgB 18s ease-in-out infinite}
+.nolg .nolg-pp{position:absolute;inset:0;transform-style:preserve-3d}
+.nolg .nolg-pyr.nolg-paused .nolg-spin-out,.nolg .nolg-pyr.nolg-paused .nolg-spin-in{animation-play-state:paused}
+.nolg .nolg-face{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;backface-visibility:visible}
+.nolg .nolg-face svg{width:100%;height:100%;display:block;overflow:visible}
+.nolg.hdr .nolg-f0{transform:rotateY(0) translateZ(6.7px) rotateX(8deg)}
+.nolg.hdr .nolg-f1{transform:rotateY(120deg) translateZ(6.7px) rotateX(8deg)}
+.nolg.hdr .nolg-f2{transform:rotateY(240deg) translateZ(6.7px) rotateX(8deg)}
+.nolg.lg .nolg-f0{transform:rotateY(0) translateZ(39px) rotateX(8deg)}
+.nolg.lg .nolg-f1{transform:rotateY(120deg) translateZ(39px) rotateX(8deg)}
+.nolg.lg .nolg-f2{transform:rotateY(240deg) translateZ(39px) rotateX(8deg)}
+.nolg.md .nolg-f0{transform:rotateY(0) translateZ(18.4px) rotateX(8deg)}
+.nolg.md .nolg-f1{transform:rotateY(120deg) translateZ(18.4px) rotateX(8deg)}
+.nolg.md .nolg-f2{transform:rotateY(240deg) translateZ(18.4px) rotateX(8deg)}
+.nolg .nolg-eye{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.nolg .nolg-eye svg{width:100%;height:100%;backface-visibility:visible}
+.nolg .nolg-eye .nolg-back{position:absolute;transform:rotateY(180deg)}
+@keyframes nolgA{0%{transform:rotateY(0)}16%{transform:rotateY(0)}38%{transform:rotateY(120deg)}50%{transform:rotateY(120deg)}72%{transform:rotateY(240deg)}84%{transform:rotateY(240deg)}100%{transform:rotateY(360deg)}}
+@keyframes nolgB{0%{transform:rotateY(0)}16%{transform:rotateY(0)}38%{transform:rotateY(-120deg)}50%{transform:rotateY(-120deg)}72%{transform:rotateY(-240deg)}84%{transform:rotateY(-240deg)}100%{transform:rotateY(-360deg)}}
+@media(prefers-reduced-motion:reduce){.nolg .nolg-spin-out,.nolg .nolg-spin-in}
+.nolg-wrap{display:inline-flex;align-items:center;flex:0 0 auto}.chat-drawer-heading .nolg-fallback{border-radius:50%;margin:0 8px 0 2px}
+/* фон печати (#1b2420, r=48/100) лежит под 3D-слоем, а не поверх него — иначе центр закрыт */
+.nolg::before{content:"";position:absolute;inset:2%;border-radius:50%;background:#1b2420;z-index:0}
+/* Display size only (Роман, 8 Oct 2026): header 64px, drawer 128px. The seal itself is untouched. */
+.topbar .platform-logo,.topbar .nolg.hdr,.topbar .nolg.hdr .nolg-pyr{width:64px;height:64px}
+.topbar .platform-logo,.topbar .nolg.hdr{flex:0 0 64px}
+.topbar .nolg.hdr .nolg-f0{transform:rotateY(0) translateZ(8.9px) rotateX(8deg)}
+.topbar .nolg.hdr .nolg-f1{transform:rotateY(120deg) translateZ(8.9px) rotateX(8deg)}
+.topbar .nolg.hdr .nolg-f2{transform:rotateY(240deg) translateZ(8.9px) rotateX(8deg)}
+#chat-drawer .chat-drawer-heading{flex-wrap:wrap}
+#chat-drawer .nolg-wrap{flex:0 0 100%;justify-content:center;margin-bottom:8px}
+#chat-drawer .platform-logo,#chat-drawer .nolg.hdr,#chat-drawer .nolg.hdr .nolg-pyr{width:128px;height:128px}
+#chat-drawer .platform-logo,#chat-drawer .nolg.hdr{flex:0 0 128px;margin:0}
+#chat-drawer .nolg.hdr .nolg-f0{transform:rotateY(0) translateZ(17.9px) rotateX(8deg)}
+#chat-drawer .nolg.hdr .nolg-f1{transform:rotateY(120deg) translateZ(17.9px) rotateX(8deg)}
+#chat-drawer .nolg.hdr .nolg-f2{transform:rotateY(240deg) translateZ(17.9px) rotateX(8deg)}
+/* P0 16.11 (владелец через координатора): на мобильном в шапке меню одна маленькая печать */
+@media (max-width:600px){#chat-drawer .platform-logo,#chat-drawer .nolg.hdr,#chat-drawer .nolg.hdr .nolg-pyr{width:48px;height:48px}#chat-drawer .platform-logo,#chat-drawer .nolg.hdr{flex:0 0 48px}#chat-drawer .nolg-wrap{flex:0 0 auto;margin:0 8px 0 0}#chat-drawer .chat-drawer-heading{flex-wrap:nowrap}#chat-drawer .chat-drawer-heading h3{flex:1 1 auto;min-width:0}#chat-drawer .nolg.hdr .nolg-f0{transform:rotateY(0) translateZ(6.7px) rotateX(8deg)}#chat-drawer .nolg.hdr .nolg-f1{transform:rotateY(120deg) translateZ(6.7px) rotateX(8deg)}#chat-drawer .nolg.hdr .nolg-f2{transform:rotateY(240deg) translateZ(6.7px) rotateX(8deg)}}
+/* Блик по печати (владелец, 8 окт 2026): раз за цикл 9 с, когда пирамиды встали в правильную печать (окно покоя 0–16 %). */
+.nolg .nolg-glint{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:50%;overflow:hidden}
+.nolg .nolg-glint::before{content:"";position:absolute;top:-60%;left:-70%;width:45%;height:220%;transform:rotate(18deg);opacity:0;will-change:transform,opacity;
+  background:linear-gradient(90deg,transparent 0%,rgba(200,255,224,.06) 35%,rgba(214,255,232,.65) 50%,rgba(200,255,224,.06) 65%,transparent 100%);
+  filter:blur(.4px);animation:nolgGlint 18s linear infinite}
+@keyframes nolgGlint{0%,1%{transform:translateX(0) rotate(18deg);opacity:0}2.5%{opacity:1}7%{transform:translateX(480%) rotate(18deg);opacity:0}100%{transform:translateX(480%) rotate(18deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nolg .nolg-glint::before{animation:none}}

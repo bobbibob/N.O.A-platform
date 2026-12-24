@@ -1,0 +1,78 @@
+@layer noa-cat-fallback{:root{--ink:#202d29;--line:#e1e6df;--green:#2c6045;--soft:#f0f4ed;--paper:#fafbf7}}
+/* Цвета — из переменных темы платформы. */
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper,var(--cf-paper));color:var(--ink,var(--cf-ink))}
+a{color:var(--acc)}
+.noa-cat-top{display:flex;align-items:center;gap:14px;padding:12px max(16px,calc((100vw - 960px)/2));border-bottom:1px solid var(--noa-topbar-border,var(--line,var(--cf-line)))}
+.noa-cat-logo{display:block;flex:none}
+.noa-cat-top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.noa-cat-top nav a{font-size:13px;padding:.4rem .75rem;border:1px solid var(--line,var(--cf-line));border-radius:999px;background:var(--surface,var(--cf-surface));color:var(--ink,var(--cf-ink));text-decoration:none}
+.noa-cat-top nav a:hover{border-color:var(--acc);color:var(--acc)}
+.noa-cat{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.noa-cat h1{margin:0 0 4px;font-size:24px;font-weight:650}
+.noa-cat-sub{margin:0 0 18px;color:var(--cat-muted)}
+.noa-cat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.noa-cat-tools input,.noa-cat-tools select{font:inherit;color:var(--ink,var(--cf-ink));min-height:42px;padding:.55rem .8rem;border:1px solid var(--noa-input-border,var(--line,var(--cf-line)));border-radius:10px;background:var(--noa-input-bg,var(--surface,var(--cf-surface)));color:var(--noa-input-ink,var(--ink,var(--cf-ink)))}
+.noa-cat-tools input{flex:1 1 220px}
+.noa-cat-tools :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.noa-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.noa-cat-card{background:var(--noa-card-bg,var(--surface,var(--cf-surface)));border:1px solid var(--noa-card-border,var(--line,var(--cf-line)));border-radius:14px;padding:16px;box-shadow:var(--noa-card-shadow,0 1px 2px color-mix(in srgb,var(--ink,var(--cf-ink)) 8%,transparent))}
+.noa-cat-card h2{margin:0 0 6px;font-size:16px;font-weight:650}
+.noa-cat-card h2 small{margin-left:8px;color:var(--cat-muted);font-weight:400}
+.noa-cat-card p{margin:0 0 12px;color:var(--cat-muted);font-size:13px}
+.noa-cat-tags{display:flex;gap:6px;flex-wrap:wrap}
+.noa-cat-tags span{font-size:12px;padding:.15rem .6rem;border:1px solid var(--line,var(--cf-line));border-radius:999px;color:var(--cat-muted)}
+.noa-cat-tags .noa-cat-on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--surface,var(--cf-surface)))}
+.noa-cat-status{color:var(--cat-muted)}
+
+.noa-cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.noa-cat-chip{font:inherit;font-size:13px;padding:.35rem .8rem;border:1px solid var(--line,var(--cf-line));border-radius:999px;background:var(--surface,var(--cf-surface));color:var(--ink,var(--cf-ink));cursor:pointer}
+.noa-cat-chip:hover{border-color:var(--acc)}
+.noa-cat-chip[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--surface,var(--cf-surface)))}
+.noa-cat-count{margin:0 0 14px;font-size:12px;color:var(--cat-muted)}
+.noa-cat-card{display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.noa-cat-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.noa-cat-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.noa-cat-card-top h2{margin:0}
+.noa-cat-ico{flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:20px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,var(--surface,var(--cf-surface)));border:1px solid var(--line,var(--cf-line))}
+.noa-cat-card p{flex:1}
+.noa-cat-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.noa-cat-btn{padding:6px 12px;border:1px solid var(--line,var(--cf-line));border-radius:10px;background:var(--soft,var(--cf-soft));color:var(--acc);font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.noa-cat-btn:hover{border-color:var(--acc)}
+/* Тема платформы: переменные --paper/--ink/--line/--green/--muted/--soft/--surface задают style.css, matrix-page.css, geo-theme.css, brazilpasport-theme.css (html[data-theme|data-page-theme|data-mode]). Своих цветов нет. */
+/* Запасные цвета (если тема платформы не подгрузилась): тёмная по умолчанию, светлая по prefers-color-scheme */
+:root{--cf-paper:#0b110b;--cf-ink:#d6f5d6;--cf-soft:#122012;--cf-surface:#122012;--cf-line:#2c4d2c;--cf-acc:#3fb950}
+@media (prefers-color-scheme:light){:root{--cf-paper:#fff;--cf-ink:#1f2328;--cf-soft:#f3f4f6;--cf-surface:#f6f8fa;--cf-line:#c4cbd3;--cf-acc:#1a7f37}}
+:root{--surface:var(--soft,var(--cf-soft));--acc:var(--noa-accent-border,var(--green,var(--cf-acc)));--cat-muted:color-mix(in srgb,var(--ink,var(--cf-ink)) 66%,transparent)}
+/* geo/brasil не переопределяют --green (он нужен лендингу), акцент берём из --line их палитры */
+html[data-theme=geo],html[data-theme=brazilpasport]{--acc:var(--line,var(--cf-line))}
+html[data-theme=geo][data-mode=light],html[data-theme=brazilpasport][data-mode=light]{--acc:color-mix(in srgb,var(--line,var(--cf-line)) 70%,var(--ink,var(--cf-ink)))}
+html{background:var(--paper,var(--cf-paper))}
+body{background:transparent}
+.noa-cat-top{background:var(--surface,var(--cf-surface))}
+
+/* Фоновая печать как в чатах (владелец, 25.10.2026): статичный водяной знак за содержимым, поверх ничего не перекрывает. */
+body::before{content:"";position:fixed;inset:0;background:transparent url(chat-watermark.webp) center/min(62%,340px) no-repeat;opacity:.5;pointer-events:none;z-index:0}
+body>*{position:relative;z-index:1}
+
+/* Вкладки каталога: Модули → Темы → Агенты (владелец, 25.10.2026). Обычные белые, активная подсвечена. */
+.noa-cat-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line,var(--cf-line));margin:0 0 16px;flex-wrap:wrap}
+.noa-cat-tab{font:inherit;font-size:16px;font-weight:600;padding:.6rem 1.1rem;border:1px solid var(--line,var(--cf-line));border-bottom:0;border-radius:10px 10px 0 0;background:var(--surface,var(--cf-surface));color:var(--ink,var(--cf-ink));cursor:pointer}
+.noa-cat-tab small{opacity:.7;margin-left:6px}
+.noa-cat-tab[aria-selected=true]{color:var(--noa-accent-ink,var(--accent-ink,var(--paper,var(--cf-paper))));background:var(--noa-accent-bg,var(--acc));border-color:var(--noa-accent-border,var(--acc));margin-bottom:-1px}
+.noa-cat-group{margin:22px 0 10px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line,var(--cf-line));padding-bottom:4px}
+.noa-cat-group h2{margin:0;font-size:17px}.noa-cat-group span{color:var(--cat-muted);font-size:13px}
+.noa-cat-note{color:var(--cat-muted);font-size:13px;margin:0 0 10px}
+.noa-cat-preview{border:1px dashed var(--line,var(--cf-line));border-radius:8px;padding:8px 12px;font-size:13px;color:var(--cat-muted);margin:0 0 12px}
+.noa-cat-sw{display:flex;gap:6px;margin:6px 0 10px}.noa-cat-sw i{flex:1;height:56px;border-radius:8px;border:1px solid var(--line,var(--cf-line));display:flex;align-items:flex-end;padding:4px 6px;font:11px/1 ui-monospace,monospace;font-style:normal}
+.noa-cat-preview{grid-column:1/-1}
+.noa-cat-btn.noa-cat-off,.noa-cat-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(1);pointer-events:auto}
+
+.noa-spin{display:inline-block;width:12px;height:12px;border:2px solid color-mix(in srgb,var(--acc) 35%,transparent);border-top-color:var(--acc);border-radius:50%;animation:noaspin .8s linear infinite;vertical-align:-2px}@keyframes noaspin{to{transform:rotate(360deg)}}
+.noa-cat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+.noa-cat-badge{background:#d33;color:#fff;opacity:1!important;border-radius:10px;padding:1px 7px;font-size:12px}
+.noa-cat-badge[hidden]{display:none}
+.noa-cat-chips[hidden],.noa-cat-count[hidden]{display:none}
+
+.noa-cat-new{margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--acc);color:var(--surface,var(--cf-surface));font-size:11px;font-weight:600;vertical-align:2px}
