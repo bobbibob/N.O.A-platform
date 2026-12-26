@@ -134,6 +134,10 @@ export function createClaudeRunner({
   // Called after an assistant reply is stored ({id, messageId, text}); used for background push. Never blocks a turn.
   onReply = null,
   maxConcurrent = 5,
+  // №2584 (координатор 25.12): an agent message still queued after undeliveredMs → onUndelivered({ id, messageId, from_id, queued, slots })
+  // once per message; the server tells the sender. Senders sys_* never get one (no cascade).
+  onUndelivered = null,
+  undeliveredMs = Number(process.env.CLAUDE_UNDELIVERED_MS) || 180_000,
   // P1 12.11: silence after a `result` with messages still in run.queue = Claude Code merged them into that turn.
   mergeQuietMs = Number(process.env.CLAUDE_MERGE_QUIET_MS) || 8000,
   // Task #18: a human message written during a turn is appended to the running process; false = old queue/merge only.
@@ -335,6 +339,8 @@ export function createClaudeRunner({
         target.parts.push(part);
         target.text = joinedText;
         if (joinedFiles.length) target.files = [...(target.files || []), ...attachedNow];
+        if (meta?.prio) target.meta = { ...(target.meta || {}), prio: true };
+        armUndelivered(id, messageId, kind, meta);
         saveSoon(id);
         bus.publish(id, 'refresh', {});
         return { ...target, id: part.id, text: part.text, files: part.files, created: part.created };
@@ -345,6 +351,7 @@ export function createClaudeRunner({
     const attached = files.map(({ id: fileId, name, mime, size, previewMime, path: filePath }) => ({ id: fileId, name, mime, size, ...(previewMime ? { previewMime } : {}), path: filePath }));
     const item = { id: messageId, role: 'user', kind, text, created: Date.now(), status: 'queued', ...(meta ? { meta } : {}), ...(attached.length ? { files: attached } : {}) };
     transcript.messages.push(item);
+    armUndelivered(id, messageId, kind, meta);
     // The message is in the in-memory transcript (served to readers, flushed synchronously on exit): the reply does not wait for the throttled disk write.
     saveSoon(id);
     // Measurement only (no delivery change): why a message waits. Pairs with human_msg_delay at pickup.
@@ -360,14 +367,37 @@ export function createClaudeRunner({
     return item;
   }
 
+  // №2584: inside the limit an agent with a priority message (from coordinator or a P0/P1 label, meta.prio set by the
+  // server) goes first, then oldest first. Human bypass (urgent) is unchanged.
   function nextQueued() {
     let best;
     for (const [id, transcript] of transcripts) {
       if (active.has(id)) continue;
-      const item = transcript.messages.find(message => message.status === 'queued');
-      if (item && (!best || item.created < best.item.created)) best = { id, item };
+      const queued = transcript.messages.filter(message => message.status === 'queued');
+      if (!queued.length) continue;
+      const item = queued[0], prio = queued.some(message => message.meta?.prio);
+      if (!best || (prio && !best.prio) || (prio === best.prio && item.created < best.item.created)) best = { id, item, prio };
     }
     return best;
+  }
+  const undeliveredSent = new Set();
+  function armUndelivered(id, messageId, kind, meta) {
+    const from = String(meta?.from_id || '');
+    if (!onUndelivered || kind !== 'agent' || !from || from.startsWith('sys_')) return;
+    const timer = setTimeout(() => {
+      if (undeliveredSent.has(messageId)) return;
+      const transcript = transcripts.get(id);
+      const item = transcript?.messages.find(message => message.id === messageId || message.parts?.some(part => part.id === messageId));
+      if (!item || item.status !== 'queued') return;
+      undeliveredSent.add(messageId);
+      try { Promise.resolve(onUndelivered({ id, messageId, from_id: from, queued: transcript.messages.filter(message => message.status === 'queued').length, slots: slots() })).catch(() => {}); } catch {}
+    }, undeliveredMs);
+    timer.unref?.();
+  }
+  // №2584: limited = runs counted against maxConcurrent, human = urgent bypass runs (shown as «M/5 + K человек»).
+  function slots() {
+    const runs = [...active.values()];
+    return { max: maxConcurrent, limited: runs.filter(run => !run.urgent).length, human: runs.filter(run => run.urgent).length };
   }
   // Urgent (вне лимита maxConcurrent): ТОЛЬКО сообщение ЧЕЛОВЕКА — прямой чат (kind 'chat') или room-сообщение
   // человека (у агентского room meta.from_agent=true, room-delivery.mjs). Всё агентское лимит уважает, включая
@@ -725,6 +755,7 @@ export function createClaudeRunner({
     enqueue,
     isRunning: id => active.has(id),
     maxConcurrent,
+    slots,
     // True when this agent ever had a Claude turn; used to keep it visible after switching back.
     async known(id) { return (await load(id)).messages.length > 0; },
     async busy(id) { return active.has(id) || (await load(id)).messages.some(item => item.status === 'queued'); },

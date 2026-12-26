@@ -963,3 +963,55 @@ test('Claude runner: second no-output hang holds the retry for the heal delay an
   await slowWait(async () => (await runner.prompt('ses_heal', 'msg_chat_h1'))?.status === 'delivered', 'delivered');
   assert.equal(heals.at(-1).kind, 'recovered');
 });
+
+test('Claude runner: priority agent message goes first inside the limit; slots() counts the limit (№2584)', async () => {
+  const dataDir = await temp('claude-prio-');
+  const { spawnImpl, calls } = fakeClaude();
+  const settings = { ses_a: { title: 'А', claudeSessionId: uuid(1) }, ses_b: { title: 'Б', claudeSessionId: uuid(2) }, ses_c: { title: 'В', claudeSessionId: uuid(3) } };
+  const runner = createClaudeRunner({ dataDir, spawnImpl, oauthTokenFile: '', maxConcurrent: 1, priority: () => false, agent: async id => settings[id] });
+  await runner.enqueue('ses_a', { messageId: 'msg_chat_a1', text: 'первый' });
+  await waitFor(() => calls.length === 1, 'one running');
+  assert.deepEqual(runner.slots(), { max: 1, limited: 1, human: 0 });
+  await runner.enqueue('ses_b', { messageId: 'msg_agent_b1', text: 'обычное', kind: 'agent', meta: { from_id: 'ses_x' } });
+  await new Promise(resolve => setTimeout(resolve, 5));
+  await runner.enqueue('ses_c', { messageId: 'msg_agent_c1', text: 'от координатора', kind: 'agent', meta: { from_id: 'ses_main', prio: true } });
+  calls[0].answer('ok');
+  await waitFor(() => calls.length === 2, 'next started');
+  assert.ok(calls[1].args.includes(uuid(3)), 'priority message starts before the older ordinary one');
+  calls[1].answer('ok');
+  await waitFor(() => calls.length === 3, 'ordinary started');
+  assert.ok(calls[2].args.includes(uuid(2)));
+  calls[2].answer('ok');
+  await waitFor(() => runner.slots().limited === 0, 'slots free');
+});
+
+test('Claude runner: undelivered agent message → one notice, none for sys_* senders or started turns (№2584)', async () => {
+  const dataDir = await temp('claude-undelivered-');
+  const { spawnImpl, calls } = fakeClaude();
+  const events = [];
+  const settings = { ses_a: { title: 'А', claudeSessionId: uuid(4) }, ses_b: { title: 'Б', claudeSessionId: uuid(5) } };
+  const runner = createClaudeRunner({ dataDir, spawnImpl, oauthTokenFile: '', maxConcurrent: 1, priority: () => false, undeliveredMs: 30, onUndelivered: ev => events.push(ev), agent: async id => settings[id] });
+  await runner.enqueue('ses_a', { messageId: 'msg_chat_a1', text: 'занят' });
+  await waitFor(() => calls.length === 1, 'one running');
+  await runner.enqueue('ses_b', { messageId: 'msg_agent_b1', text: 'раз', kind: 'agent', meta: { from_id: 'ses_x' } });
+  await runner.enqueue('ses_b', { messageId: 'msg_agent_b2', text: 'система', kind: 'agent', meta: { from_id: 'sys_delivery' } });
+  await new Promise(resolve => setTimeout(resolve, 120));
+  assert.equal(events.length, 1, 'exactly one notice');
+  assert.equal(events[0].messageId, 'msg_agent_b1');
+  assert.equal(events[0].from_id, 'ses_x');
+  assert.deepEqual(events[0].slots, { max: 1, limited: 1, human: 0 });
+  calls[0].answer('ok');
+  await waitFor(() => calls.length === 2, 'b started');
+  await runner.enqueue('ses_a', { messageId: 'msg_agent_a2', text: 'два', kind: 'agent', meta: { from_id: 'ses_y' } });
+  calls[1].answer('ok');
+  await waitFor(() => calls.length === 3, 'a started');
+  await new Promise(resolve => setTimeout(resolve, 60));
+  assert.equal(events.length, 1, 'a started turn gets no notice');
+  calls[2].answer('ok');
+});
+
+test('chat sessions: P0/P1 label counts only at the start of the text (№2584)', async () => {
+  const { PRIO_LABEL } = await import('./chat-sessions.mjs');
+  for (const text of ['P0 сломан веб', '[P1] срок', '  P1: глянь', 'P0']) assert.ok(PRIO_LABEL.test(text), text);
+  for (const text of ['привет, это P0', 'P01 код', 'P2 потом', 'p0 мелко', 'Отчёт [P0]']) assert.ok(!PRIO_LABEL.test(text), text);
+});

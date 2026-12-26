@@ -9,7 +9,9 @@ import { createOpenCodeChat, runOpenCode } from './opencode-chat.mjs';
 import { createClaudeRunner, createClaudeChat } from './claude-chat.mjs';
 import { AGENT_PERSONAL_RULE_LINE } from './channel-rule.mjs';
 // Белый список системных отправителей (решение владельца/координатора 07.11.2026): id → имя в шапке. Принимаются только через sendSystemMessage (серверный вызов модуля).
-const SYSTEM_SENDERS = Object.freeze({ sys_podzatylnik: 'Подзатыльник (от владельца)', sys_pogladit: 'Похвала (от владельца)', sys_wa_wake: 'Будильник WhatsApp (wa-service)', sys_turn_guard: 'Защита хода (сервер)' });
+const SYSTEM_SENDERS = Object.freeze({ sys_podzatylnik: 'Подзатыльник (от владельца)', sys_pogladit: 'Похвала (от владельца)', sys_wa_wake: 'Будильник WhatsApp (wa-service)', sys_turn_guard: 'Защита хода (сервер)', sys_delivery: 'Доставка (сервер)' });
+// №2584 (координатор 25.12): priority inside the Claude limit — a P0/P1 label only at the very start of the sender's own text.
+export const PRIO_LABEL = /^\s*(?:\[P[01]\]|P[01](?=[\s.:,—–-]|$))/;
 import { assertAwake, deepSleepList } from './lib/deep-sleep.mjs';
 import { createSleepState, HELD_REASON } from './lib/sleep.mjs';
 import { createSleepController } from './lib/sleep-runner.mjs';
@@ -182,7 +184,8 @@ export async function createChatSessions({ sessionId, file = '/root/.config/noa/
     const matches = item => item?.id === id && (!item.sessionID || item.sessionID === to_id) && item?.type === 'synthetic' && sameDelivery(item.payload?.text ?? item.text, message) && (item.payload?.metadata ?? item.metadata)?.source === 'alina-dubbing-web-agent' && (item.payload?.metadata ?? item.metadata)?.from_id === from_id;
     if (engineOf(to_id) === 'claude') {
       // Exact addressing: the recipient's own Claude session gets the same stable ID.
-      const queued = await runner.enqueue(to_id, { messageId: id, text: delivered, kind: 'agent', meta: { source: 'alina-dubbing-web-agent', from_id } });
+      const prio = from_id === sessionId || from_id === 'sys_delivery' || PRIO_LABEL.test(text);
+      const queued = await runner.enqueue(to_id, { messageId: id, text: delivered, kind: 'agent', meta: { source: 'alina-dubbing-web-agent', from_id, ...(prio ? { prio: true } : {}) } });
       hooks?.emitAgentMessage?.({ id, from_id, to_id, text, at: Date.now() });
       // T-SLEEP-1: the recipient sleeps — the message is kept and handed over at wake-up.
       if (queued?.status === 'held' || queued?.status === 'dropped') return { id, from_id, to_id, status: queued.status, note: HELD_REASON };
@@ -327,6 +330,9 @@ export async function createChatSessions({ sessionId, file = '/root/.config/noa/
     onTurnLost: reportLost,
     onTurnStall: reportStall,
     onHeal: reportHeal,
+    // №2584: one notice per message to the sender (from sys_delivery, so it never triggers another notice).
+    onUndelivered: ev => deliverAgentMessage({ from_id: 'sys_delivery', to_id: ev.from_id, request_id: randomUUID(),
+      text: `Сообщение ${ev.messageId} для «${settingsOf(ev.id)?.title || ev.id}» (${ev.id}) не доставлено за 3 мин: у адресата в очереди ${ev.queued}, в ходе ${ev.slots.limited}/${ev.slots.max}${ev.slots.human ? ` + ${ev.slots.human} человек` : ''}. Оно доставится само; повторно не отправляй.` }, SYSTEM_SENDERS.sys_delivery).catch(() => {}),
     ...claude,
     async agent(id) {
       const entry = settingsOf(id);
@@ -625,6 +631,8 @@ export async function createChatSessions({ sessionId, file = '/root/.config/noa/
       if (processes) for (const id of await Promise.resolve(processes(sessions.map(item => ({ id: item.id, directory: item.directory, claude_session_id: item.claude_session_id, engine: engineOf(item.id) })).concat([{ id: sessionId, engine: engineOf(sessionId) }]))).catch(() => [])) running.add(id);
       const tProcesses = Date.now();
       const value = { activities: Object.fromEntries(list().filter(item => item.kind === 'agent' || item.kind === 'subagent').map(item => [item.id, running.has(item.id)])) };
+      // №2584: Claude limit as the runner counts it ({max, limited, human}); activities also hold OpenCode/process runs.
+      if (typeof claudeRunner.slots === 'function') value.slots = claudeRunner.slots();
       // Additive field: ids without data are omitted; old clients ignore it.
       value.deep_sleep = deepSleepList().filter(id => id in value.activities);
       if (sleepController) value.sleep = Object.fromEntries(Object.entries(sleepController.status()).filter(([id]) => id in value.activities));   // T-SLEEP-1: значок 🌙   // T-DEEPSLEEP-1: значок «глубокий сон» на карте и в шторке
