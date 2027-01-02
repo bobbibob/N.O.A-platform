@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#010703;color:#e8f5ec;font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));text-align:center;box-sizing:border-box}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 0 30px #2bff7a44}h1{margin:0;font-size:22px}p{margin:0;color:#9fd8b8}
+button{min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#007d61;color:#fff;font:inherit;font-weight:700}

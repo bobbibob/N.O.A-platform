@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Уязвимость / Security vulnerability
+    url: https://github.com/bobbibob/N.O.A-platform/security/advisories/new
+    about: Закрытое сообщение, не публичный issue / Private report, not a public issue
+  - name: Вопросы и ответы / FAQ
+    url: https://github.com/bobbibob/N.O.A-platform#вопросы-и-ответы
+    about: Частые вопросы по установке и работе / Common installation and usage questions

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>Видеоредактор</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/editor/editor.css">
+</head>
+<body>
+<header class="ve-top">
+  <a class="ve-back" href="/" title="В панель">‹</a>
+  <h1>Видеоредактор</h1>
+  <select id="aspect" title="Кадр">
+    <option value="9:16">9:16</option>
+    <option value="16:9">16:9</option>
+    <option value="1:1">1:1</option>
+  </select>
+  <button id="undo" title="Отменить" disabled>↶</button>
+  <button id="exportBtn" class="primary">Экспорт</button>
+</header>
+
+<main class="ve-main">
+  <section class="ve-stage">
+    <div class="ve-preview"><canvas id="preview"></canvas><div id="empty" class="ve-empty">Добавьте видео: «＋ Видео» или «С сервера»</div></div>
+    <div class="ve-transport">
+      <button id="play" title="Пуск/пауза (пробел)">▶</button>
+      <span id="time">0:00.0 / 0:00.0</span>
+      <button id="split" title="Разрезать по курсору (S)">✂ Разрезать</button>
+      <button id="del" title="Удалить выбранное (Del)">🗑</button>
+    </div>
+  </section>
+
+  <section class="ve-add">
+    <label class="btn">＋ Видео<input type="file" id="addVideo" accept="video/*" multiple hidden></label>
+    <label class="btn">＋ Озвучка<input type="file" id="addVoice" accept="audio/*,video/*" multiple hidden></label>
+    <label class="btn">＋ Музыка<input type="file" id="addMusic" accept="audio/*,video/*" multiple hidden></label>
+    <button id="addText">＋ Текст</button>
+    <label class="btn">SRT<input type="file" id="addSrt" accept=".srt,text/plain" hidden></label>
+    <button id="fromServer">С сервера</button>
+  </section>
+
+  <section class="ve-timeline">
+    <div class="ve-zoom"><button id="zoomOut">−</button><button id="zoomIn">＋</button></div>
+    <div id="tl" class="ve-tl">
+      <div id="tlInner" class="ve-tl-inner">
+        <div id="ruler" class="ve-ruler"></div>
+        <div class="ve-row" data-row="video"><span class="ve-row-name">Видео</span></div>
+        <div class="ve-row" data-row="voice"><span class="ve-row-name">Озвучка</span></div>
+        <div class="ve-row" data-row="music"><span class="ve-row-name">Музыка</span></div>
+        <div class="ve-row" data-row="text"><span class="ve-row-name">Текст</span></div>
+        <div id="playhead" class="ve-playhead"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inspector" class="ve-inspector"></section>
+
+  <section class="ve-mix">
+    <h2>Громкость дорожек</h2>
+    <label>Видео <input type="range" min="0" max="2" step="0.05" data-track="video"></label>
+    <label>Озвучка <input type="range" min="0" max="2" step="0.05" data-track="voice"></label>
+    <label>Музыка <input type="range" min="0" max="2" step="0.05" data-track="music"></label>
+  </section>
+</main>
+
+<dialog id="serverDlg" class="ve-dlg">
+  <h2>Файлы с сервера (ready)</h2>
+  <p class="muted">Только чтение: файл читается в браузер, на сервере ничего не меняется.</p>
+  <div id="serverList" class="ve-list">Загрузка…</div>
+  <div class="ve-dlg-actions"><button value="cancel" id="serverClose">Закрыть</button></div>
+</dialog>
+
+<dialog id="exportDlg" class="ve-dlg">
+  <h2>Экспорт MP4</h2>
+  <p class="muted">Видео собирается на этом устройстве, на сервер ничего не загружается.</p>
+  <div id="resList" class="ve-res"></div>
+  <progress id="expProg" max="1" value="0" hidden></progress>
+  <p id="expMsg" class="muted"></p>
+  <a id="expLink" class="btn primary" hidden>Скачать</a>
+  <div class="ve-dlg-actions"><button id="expStart" class="primary">Собрать</button><button id="expClose">Закрыть</button></div>
+</dialog>
+
+<div id="toast" class="ve-toast" hidden></div>
+<script type="module" src="/editor/editor.js"></script>
+</body>
+</html>

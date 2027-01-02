@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="96" height="96">
+<!-- Small-size variant of the platform logo (tabs, favicon). Mandatory, do not change or hide. -->
+<circle cx="50" cy="50" r="48" fill="#1b2420"/><circle cx="50" cy="50" r="44" fill="none" stroke="#7cc49a" stroke-width="7"/><path d="M50 20 L77 70 H23Z" fill="none" stroke="#7cc49a" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="20" r="7" fill="#7cc49a"/><circle cx="23" cy="70" r="7" fill="#7cc49a"/><circle cx="77" cy="70" r="7" fill="#7cc49a"/><circle cx="50" cy="56" r="7" fill="#7cc49a"/>
+</svg>

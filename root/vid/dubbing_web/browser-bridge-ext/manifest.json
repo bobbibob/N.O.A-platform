@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Novus Ordo Agentum — Browser Bridge",
+  "version": "1.5.4",
+  "description": "Позволяет агентам студии работать в отдельном окне этого Chrome (по вашему разрешению: расширение установлено вами).",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "storage",
+    "alarms",
+    "downloads",
+    "sidePanel",
+    "scripting"
+  ],
+  "optional_permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Novus Ordo Agentum — Browser Bridge",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

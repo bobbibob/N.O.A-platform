@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Novus Ordo Agentum — 3D превью</title>
+<link rel="stylesheet" href="logo3d-demo.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Novus Ordo Agentum — живой 3D-прототип</h1>
+  <p class="note">Печать как сейчас (кольца, «NOVUS ORDO AGENTUM», «MMXXVI»). Внутри — наш треугольник-сеть
+    стал объёмной пирамидой; в ней вторая пирамида поменьше. Обе вращаются в разные стороны и замирают на
+    своих местах. Око видно с обеих сторон. Можно крутить мышью/пальцем. Анимация — на всех размерах.</p>
+
+  <div class="row">
+    <div class="cell">
+      <div class="badge lg" data-badge>
+        <div class="scene"><div class="lift"><div class="pyr" data-pyr>
+          <div class="spin-out">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="spin-in">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="eye"></div>
+        </div></div></div>
+        <div class="frame"></div>
+        <div class="glint"></div>
+      </div>
+      <div class="cap">крупно (шапка / сплеш)</div>
+    </div>
+
+    <div class="cell">
+      <div class="badge md" data-badge>
+        <div class="scene"><div class="lift"><div class="pyr" data-pyr>
+          <div class="spin-out">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="spin-in">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="eye"></div>
+        </div></div></div>
+        <div class="frame"></div>
+        <div class="glint"></div>
+      </div>
+      <div class="cap">иконка</div>
+    </div>
+
+    <div class="cell">
+      <div class="badge sm" data-badge>
+        <div class="scene"><div class="lift"><div class="pyr" data-pyr>
+          <div class="spin-out">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="spin-in">
+            <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+          </div>
+          <div class="eye"></div>
+        </div></div></div>
+        <div class="frame"></div>
+        <div class="glint"></div>
+      </div>
+      <div class="cap">favicon</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="toggle">Пауза / пуск</button>
+    <button id="reset">Сброс поворота</button>
+  </div>
+  <p class="note note--dim">Это превью под флагом, живой логотип в шапке пока прежний. После «ок» перенесём в веб и Android.</p>
+</div>
+
+<script src="logo3d-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МАКЕТ каталога — Novus Ordo Agentum</title>
+<script src="/matrix-page.js?v=5"></script>
+<link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/catalog/catalog.css?v=1792886619">
+<style>
+.mk-banner{background:var(--surface);border:1px dashed var(--green);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:12px;margin:0 0 14px}
+.mk-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px}
+.mk-tab{font:inherit;font-size:16px;font-weight:600;padding:.6rem 1.1rem;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:none;color:#16301f;background:#fff;border-color:#cfd8cf;cursor:pointer}
+.mk-tab[aria-selected=true]{color:#fff;background:var(--green);border-color:var(--green);margin-bottom:-1px}
+.mk-tab small{opacity:.7;margin-left:6px}
+.mk-group{margin:22px 0 10px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.mk-group h2{margin:0;font-size:17px}.mk-group span{color:var(--muted);font-size:13px}
+.mk-sw{display:flex;gap:6px;margin:6px 0 10px}.mk-sw i{flex:1;height:56px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:4px 6px;font:11px/1 ui-monospace,monospace;font-style:normal}
+.mk-note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.mk-ava{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+</style></head><body>
+<header class="noa-cat-top"><a href="/" aria-label="Novus Ordo Agentum — главная"><img class="noa-cat-logo" src="/logo-seal.svg?v=2" width="48" height="48" alt="Novus Ordo Agentum"></a>
+<nav><a href="/">← В студию</a><a href="/modules/">Модули</a></nav></header>
+<main class="noa-cat">
+<div class="mk-banner">МАКЕТ структуры — не боевая страница. «Темы» и «Агенты» — примерное содержимое для согласования.</div>
+<h1>Каталог</h1>
+<div class="mk-tabs" role="tablist"><button class="mk-tab" role="tab" data-t="modules" aria-selected="true">🧩 Модули<small id="n-m"></small></button><button class="mk-tab" role="tab" data-t="themes">🎨 Темы<small id="n-t"></small></button><button class="mk-tab" role="tab" data-t="agents">🤖 Агенты<small id="n-a"></small></button></div>
+<div class="noa-cat-tools"><input id="q" type="search" placeholder="Поиск по разделу" aria-label="Поиск"></div>
+<div id="view"></div>
+</main>
+<script>
+(function(){
+var THEMES=[
+ {n:'Матрица',d:'Встроенная тема платформы: зелёный код на тёмном; в светлом режиме — «Светлая Матрица».',sw:[['#050b07','#58f09a'],['#eef7f0','#0b7a3a']],tag:'по умолчанию'},
+ {n:'Гео',d:'Карта и погода: небо, облака, дождь/снег по реальной погоде (модуль «Погода»).',sw:[['#0b1a2a','#6ec1ff'],['#e8f3fb','#1b6fb0']],tag:'+ погода'},
+ {n:'Brasil passport',d:'Паспортная тема: бразильская палитра, штампы и виз-страницы.',sw:[['#07170f','#f4d03f'],['#f6f1de','#0a6b3a']],tag:'тема канала'}];
+var AGENTS=[
+ {n:'Редактор переводов',d:'Шаблон агента: вычитка и правка субтитров/текста по глоссарию. Роль, инструкции, разрешённые инструменты.',c:'Студия',i:'📝'},
+ {n:'Помощник по заданиям',d:'Шаблон агента: принимает задания студии, ведёт очередь и отчёты.',c:'Студия',i:'🎬'},
+ {n:'Ревьюер кода',d:'Шаблон агента: проверяет изменения, ищет ошибки, пишет короткий отчёт.',c:'Разработка',i:'🔍'},
+ {n:'Архивариус знаний',d:'Шаблон агента: консультирует по правилам и истории проекта.',c:'Знания',i:'🗄️'}];
+var mods=[],cur='',tab='modules',q=document.getElementById('q'),v=document.getElementById('view');
+function el(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function card(n,d,tags,ico,extra){var a=el('article','','noa-cat-card'),t=el('div','','noa-cat-card-top');t.appendChild(el('span',ico,'noa-cat-ico'));var h=el('h2',n);t.appendChild(h);a.appendChild(t);a.appendChild(el('p',d));if(extra)a.appendChild(extra);var g=el('div','','noa-cat-tags');tags.forEach(function(x){g.appendChild(el('span',x))});a.appendChild(g);return a}
+function act(l){var d=el('div','','noa-cat-act');l.forEach(function(x){d.appendChild(el('button',x,'noa-cat-btn'))});return d}
+function render(){var s=q.value.trim().toLowerCase();v.textContent='';
+ if(tab==='themes'){v.appendChild(el('p','Тема задаёт оформление всей платформы. У каждой — светлый и тёмный режим (переключатель в настройках).','mk-note'));
+  var g=el('div','','noa-cat-grid');THEMES.filter(function(t){return !s||(t.n+t.d).toLowerCase().indexOf(s)>=0}).forEach(function(t){var sw=el('div','','mk-sw');t.sw.forEach(function(p,i){var b=el('i',i?'светлая':'тёмная');b.style.background=p[0];b.style.color=p[1];sw.appendChild(b)});g.appendChild(card(t.n,t.d,['Тема',t.tag],'🎨',sw));});v.appendChild(g);return}
+ if(tab==='agents'){v.appendChild(el('p','Готовые шаблоны агентов: роль и инструкции. Устанавливаются как отдельный агент, ничего не меняя в ядре.','mk-note'));
+  var cats={};AGENTS.filter(function(a){return !s||(a.n+a.d).toLowerCase().indexOf(s)>=0}).forEach(function(a){(cats[a.c]=cats[a.c]||[]).push(a)});
+  Object.keys(cats).forEach(function(c){var h=el('div','','mk-group');h.appendChild(el('h2',c));h.appendChild(el('span',cats[c].length+''));v.appendChild(h);var g=el('div','','noa-cat-grid');cats[c].forEach(function(a){g.appendChild(card(a.n,a.d,['Агент',c],a.i,act(['Скачать .age'])))});v.appendChild(g)});return}
+ var chips=el('div','','noa-cat-chips'),cs={};mods.forEach(function(m){cs[m.category]=(cs[m.category]||0)+1});
+ [['','Все '+mods.length]].concat(Object.keys(cs).map(function(k){return [k,k+' '+cs[k]]})).forEach(function(p){var b=el('button',p[1],'noa-cat-chip');b.type='button';b.setAttribute('aria-pressed',String(cur===p[0]));b.onclick=function(){cur=p[0];render()};chips.appendChild(b)});v.appendChild(chips);
+ var rows=mods.filter(function(m){return (!cur||m.category===cur)&&(!s||(m.name+m.description).toLowerCase().indexOf(s)>=0)});
+ var by={};rows.forEach(function(m){(by[m.category]=by[m.category]||[]).push(m)});
+ Object.keys(by).forEach(function(c){var h=el('div','','mk-group');h.appendChild(el('h2',c));h.appendChild(el('span',by[c].length+' '));v.appendChild(h);var g=el('div','','noa-cat-grid');by[c].forEach(function(m){g.appendChild(card(m.name,m.description,[m.status==='installed'?'✓ установлен':'доступен','v'+m.version],'📦',act(['Скачать .age'])))});v.appendChild(g)})}
+document.querySelectorAll('.mk-tab').forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll('.mk-tab').forEach(function(x){x.setAttribute('aria-selected',String(x===b))});q.value='';render()}});
+q.oninput=render;document.getElementById('n-t').textContent=THEMES.length;document.getElementById('n-a').textContent=AGENTS.length;
+var h=location.hash.slice(1);if(h){var b=document.querySelector('.mk-tab[data-t='+h+']');if(b)b.click()}
+fetch('/catalog/catalog.json').then(function(r){return r.json()}).then(function(d){mods=d.modules;document.getElementById('n-m').textContent=mods.length;render()});
+})();
+</script></body></html>

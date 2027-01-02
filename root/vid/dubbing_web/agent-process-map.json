@@ -1,0 +1,7 @@
+{
+  "comment": "Agent executors outside chat turns (agent-processes.mjs). Paths only, no secrets.",
+  "sessionIdFiles": {},
+  "paths": {},
+  "ignore_comment": "Services, not work: cmdline substrings, >= 8 chars; the process and its children do not make an agent busy. Scheduled waits: export NOA_IDLE_JOB=1 instead.",
+  "ignore": []
+}

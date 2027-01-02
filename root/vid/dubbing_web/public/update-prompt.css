@@ -1,0 +1,15 @@
+#noa-upd{position:fixed;z-index:999990;font:14px/1.45 system-ui,sans-serif;color:#e8ecf2}
+#noa-upd[hidden]{display:none}
+#noa-upd .u-bar{right:16px;bottom:16px;position:fixed;max-width:340px;background:rgba(18,20,30,.96);border:1px solid rgba(124,196,154,.45);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#noa-upd .u-bar b{display:block;margin-bottom:4px}
+#noa-upd .u-bar p{margin:0 0 10px;opacity:.8}
+#noa-upd .u-back{position:fixed;inset:0;background:rgba(10,10,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+#noa-upd .u-win{width:min(440px,92vw);background:rgba(18,20,30,.98);border:1px solid rgba(124,196,154,.45);border-radius:16px;padding:22px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#noa-upd .u-win h3{margin:0 0 6px;font-size:17px}
+#noa-upd .u-txt{margin:0 0 14px;opacity:.85;white-space:pre-wrap;max-height:30vh;overflow:auto}
+#noa-upd .u-track{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+#noa-upd .u-fill{height:100%;width:0;background:linear-gradient(90deg,#7cc49a,#bfe8cf);transition:width .5s ease}
+#noa-upd .u-stage{margin:8px 0 0;font-size:12.5px;opacity:.7}
+#noa-upd .u-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#noa-upd button{font:inherit;border-radius:9px;border:1px solid rgba(124,196,154,.5);background:transparent;color:inherit;padding:7px 14px;cursor:pointer}
+#noa-upd button.u-main{background:#7cc49a;color:#10151a;border-color:#7cc49a;font-weight:600}

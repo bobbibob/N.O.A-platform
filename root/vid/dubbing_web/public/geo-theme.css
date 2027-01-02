@@ -1,0 +1,177 @@
+/* Тема «Гео» (#99/#104, финальный кадр — решение владельца 24.10 через координатора) — одна из трёх
+   тем единого селектора, со своим светлым и тёмным вариантом ([data-mode]). Независимая
+   накладная тема, как brazilpasport-theme.css: не трогает .hero/.hero-agents, #page-matrix,
+   логотип (.platform-logo, .platform-logo-link, #platform-logo-home, #platform-logo-3d,
+   .nolg, .nolg-wrap, .nolg-fallback). Палитра — land/sky: песочный+морской синий (светлая),
+   глубокий индиго+бирюза (тёмная). Каркас панели (чат/шторка/список агентов/формы) красится
+   через переопределение --paper/--ink/--line/--soft/--surface/--accent-ink ниже — это
+   обязательно, иначе каркас остаётся дефолтным; --green/--muted не трогаем — их использует
+   .hero, который эта тема не красит. */
+
+/* Полноразмерный фон страницы (#99/#102 шаг2): без него html/body остаются дефолтным
+   фоном «Матрицы» под вариантом «Гео» — тот же приём, что в brazilpasport-theme.css.
+   Светлая: песок→морской синий; тёмная: глубокий индиго→бирюза (см. комментарий выше). */
+html[data-theme="geo"] {
+  background-color: #cfe3e0;
+  background-image: linear-gradient(160deg, #f3efe3 0%, #cfe3e0 60%, #9fc9c2 100%);
+  background-attachment: fixed;
+}
+
+html[data-theme="geo"][data-mode="dark"] {
+  background-color: #0b171b;
+  background-image: linear-gradient(160deg, #10242b 0%, #0b171b 60%, #072026 100%);
+  background-attachment: fixed;
+}
+
+html[data-theme="geo"] body {
+  background: transparent;
+}
+
+html[data-theme="geo"] .topbar {
+  border-bottom: 3px solid #2f6f6b;
+}
+
+html[data-theme="geo"] .video-card {
+  background: #f3efe3;
+  border: 1px solid #2f6f6b;
+  box-shadow: 0 1px 0 rgba(23, 61, 74, .1);
+}
+
+html[data-theme="geo"] .video-number {
+  background: #17424a;
+  color: #e8f3ea;
+}
+
+html[data-theme="geo"] .primary {
+  background: #17424a;
+  border-color: #17424a;
+  color: #e8f3ea;
+}
+
+html[data-theme="geo"] .primary:hover {
+  background: #1f5560;
+}
+
+html[data-theme="geo"] .policy {
+  background: #f3efe3;
+  border: 1px solid #2f6f6b;
+}
+
+html[data-theme="geo"] .policy h2 {
+  color: #17424a;
+}
+
+html[data-theme="geo"][data-mode="dark"] .video-card {
+  background: #10242b;
+  border-color: #3a8f89;
+  color: #d9ece6;
+}
+
+html[data-theme="geo"][data-mode="dark"] .video-number {
+  background: #0b171b;
+  color: #8fe0d4;
+}
+
+html[data-theme="geo"][data-mode="dark"] .primary {
+  background: #3a8f89;
+  border-color: #3a8f89;
+  color: #0b171b;
+}
+
+html[data-theme="geo"][data-mode="dark"] .primary:hover {
+  background: #4ba8a1;
+}
+
+html[data-theme="geo"][data-mode="dark"] .policy {
+  background: #10242b;
+  border-color: #3a8f89;
+  color: #d9ece6;
+}
+
+html[data-theme="geo"][data-mode="dark"] .policy h2 {
+  color: #8fe0d4;
+}
+
+/* Каркас панели (#99/#104/#66/#67/#70, уточнение координатора через Зама 25.10): тема и режим
+   должны перекрашивать не только витрину лендинга, но и чат/шторку/список агентов/формы.
+   Переопределяем переменные каркаса --paper/--ink/--line/--soft/--surface/--accent-ink,
+   которые для variant=geo/brazilpasport нигде не определены (html[data-page-theme=light]
+   задаёт только --green/--muted через agent-tree блок). --green и --muted не трогаем —
+   их использует .hero, который эта тема не красит. */
+
+html[data-theme="geo"] {
+  --paper: #f3efe3 !important;
+  --ink: #17424a !important;
+  --line: #2f6f6b !important;
+  --soft: #e7ddc9 !important;
+  --surface: #eee8da !important;
+  --accent-ink: #e8f3ea !important;
+}
+
+html[data-theme="geo"][data-mode="dark"] {
+  --paper: #10242b !important;
+  --ink: #d9ece6 !important;
+  --line: #3a8f89 !important;
+  --soft: #15323b !important;
+  --surface: #13303a !important;
+  --accent-ink: #d9ece6 !important;
+}
+
+/* «Пустой глаз» (#99/#102 шаг2): .agent-tree красит себя в --eye-base (agents.css:8),
+   которая без переопределения падает на почти-чёрный #010703 — по образцу matrix-page.css:110. */
+
+html[data-theme="geo"] .agent-tree {
+  --eye-base: #f3efe3 !important;
+  background: #f3efe3 !important;
+  border-color: #2f6f6b;
+  box-shadow: inset 0 0 40px rgba(47, 111, 107, .12), 0 1px 6px rgba(23, 61, 74, .18);
+}
+
+html[data-theme="geo"][data-mode="dark"] .agent-tree {
+  --eye-base: #10242b !important;
+  background: #10242b !important;
+  border-color: #3a8f89;
+  box-shadow: inset 0 0 40px rgba(58, 143, 137, .10), 0 1px 6px rgba(0, 0, 0, .4);
+}
+
+html[data-theme="geo"] .chat-messages {
+  background: #e7ddc9 !important;
+}
+
+html[data-theme="geo"] input,
+html[data-theme="geo"] select {
+  background: #ffffff !important;
+  border-color: #2f6f6b !important;
+}
+
+html[data-theme="geo"] .chat-form textarea {
+  background: #ffffff !important;
+  border-color: #2f6f6b !important;
+}
+
+html[data-theme="geo"] .login-panel form {
+  background: #f3efe3 !important;
+  border: 1px solid #2f6f6b !important;
+}
+
+html[data-theme="geo"][data-mode="dark"] .chat-messages {
+  background: #15323b !important;
+}
+
+html[data-theme="geo"][data-mode="dark"] input,
+html[data-theme="geo"][data-mode="dark"] select {
+  background: #0b171b !important;
+  border-color: #3a8f89 !important;
+  color: #d9ece6 !important;
+}
+
+html[data-theme="geo"][data-mode="dark"] .chat-form textarea {
+  background: #0b171b !important;
+  border-color: #3a8f89 !important;
+  color: #d9ece6 !important;
+}
+
+html[data-theme="geo"][data-mode="dark"] .login-panel form {
+  background: #10242b !important;
+  border: 1px solid #3a8f89 !important;
+}

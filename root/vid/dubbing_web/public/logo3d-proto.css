@@ -1,0 +1,8 @@
+html,body{margin:0;background:#101512;color:#cfe8d8;font-family:Montserrat,Arial,sans-serif}
+h1{font-size:18px;margin:14px 16px 4px;color:#7cc49a}.hint{margin:0 16px 8px;font-size:13px;opacity:.75}
+#stage{position:relative;width:min(100vw,720px);height:min(86vw,560px);margin:0 auto;touch-action:none}
+#c{width:100%;height:100%;display:block;cursor:grab}#c:active{cursor:grabbing}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.seal img{border-radius:50%;box-shadow:0 0 24px #7cc49a55}
+#legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;padding:0 16px;margin:8px auto;max-width:720px;font-size:13px}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}

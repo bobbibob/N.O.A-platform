@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru"><head>
+  <script src="/noa-migrate.js?v=1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог модулей — Novus Ordo Agentum</title>
+<script src="/matrix-page.js?v=6"></script><link rel="stylesheet" href="/style.css?v=2"><link rel="stylesheet" href="/matrix-page.css?v=7">
+<style>/* Цвета — из переменных темы платформы. */
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--green)}
+.noa-cat-top{display:flex;align-items:center;gap:14px;padding:12px max(16px,calc((100vw - 960px)/2));border-bottom:1px solid var(--line)}
+.noa-cat-logo{display:block;flex:none}
+.noa-cat-top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.noa-cat-top nav a{font-size:13px;padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none}
+.noa-cat-top nav a:hover{border-color:var(--green);color:var(--green)}
+.noa-cat{max-width:960px;margin:0 auto;padding:22px 16px 48px}
+.noa-cat h1{margin:0 0 4px;font-size:24px;font-weight:650}
+.noa-cat-sub{margin:0 0 18px;color:var(--muted)}
+.noa-cat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.noa-cat-tools input,.noa-cat-tools select{font:inherit;color:var(--ink);min-height:42px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.noa-cat-tools input{flex:1 1 220px}
+.noa-cat-tools :focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.noa-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.noa-cat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+.noa-cat-card h2{margin:0 0 6px;font-size:16px;font-weight:650}
+.noa-cat-card h2 small{margin-left:8px;color:var(--muted);font-weight:400}
+.noa-cat-card p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.noa-cat-tags{display:flex;gap:6px;flex-wrap:wrap}
+.noa-cat-tags span{font-size:12px;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.noa-cat-tags .noa-cat-on{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--surface))}
+.noa-cat-status{color:var(--muted)}
+.noa-cat-acts{display:flex;gap:8px;margin-top:12px;position:relative;flex-wrap:wrap}
+.noa-cat-btn{font:inherit;font-size:13px;min-height:36px;padding:.4rem .9rem;border-radius:10px;border:1px solid var(--green);background:var(--green);color:var(--accent-ink,#fff) !important;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.noa-cat-btn.ok{background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green) !important;font-weight:600}
+.noa-cat-btn.alt{background:var(--surface);color:var(--ink) !important;border-color:var(--line)}
+.noa-cat-btn.del{color:#b4533f !important;border-color:#b4533f}
+.noa-spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;animation:noaspin .8s linear infinite}@keyframes noaspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.noa-spin{animation-duration:2.4s}}
+.noa-cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.noa-cat-chip{font:inherit;font-size:13px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.noa-cat-chip:hover{border-color:var(--green)}
+.noa-cat-chip[aria-pressed=true]{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.noa-cat-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px;flex-wrap:wrap}
+.noa-cat-tab{font:inherit;font-size:16px;font-weight:600;padding:.6rem 1.1rem;border:1px solid #cfd8cf;border-bottom:0;border-radius:10px 10px 0 0;background:#fff;color:#16301f;cursor:pointer}
+.noa-cat-tab small{opacity:.7;margin-left:6px}
+.noa-cat-tab[aria-selected=true]{color:#fff;background:var(--green);border-color:var(--green);margin-bottom:-1px}
+.noa-cat-group{margin:22px 0 10px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.noa-cat-group h2{margin:0;font-size:17px}.noa-cat-group span{color:var(--muted);font-size:13px}
+.noa-cat-note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.noa-cat-preview{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.noa-cat-sw{display:flex;gap:6px;margin:6px 0 10px}.noa-cat-sw i{flex:1;height:56px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:4px 6px;font:11px/1 ui-monospace,monospace;font-style:normal}
+.noa-cat-preview{grid-column:1/-1}
+.noa-cat-group,.noa-cat-preview{grid-column:1/-1}
+.noa-cat-tab:focus-visible,.noa-cat-chip:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.noa-cat-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+</style></head>
+<body>
+<!-- Platform logo (owner, 6 Oct 2026): mandatory, do not change or hide (/opt/noa/brand). -->
+<header class="noa-cat-top"><a href="/" aria-label="Novus Ordo Agentum — главная"><img class="noa-cat-logo" src="/logo-seal.svg?v=2" width="48" height="48" alt="Novus Ordo Agentum"></a>
+<nav><a href="/">← В студию</a><a href="/modules/">Модули</a></nav></header>
+<main class="noa-cat">
+<h1>Каталог</h1>
+<div class="noa-cat-tabs" role="tablist" aria-label="Разделы каталога"><button class="noa-cat-tab" role="tab" type="button" data-t="modules" aria-selected="true">🧩 Модули<small id="n-m"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="tools" aria-selected="false">🛠️ Инструменты<small id="n-tl"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="themes" aria-selected="false">🎨 Темы<small id="n-t"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="agents" aria-selected="false">🤖 Агенты<small id="n-a"></small></button><button class="noa-cat-tab" role="tab" type="button" data-t="nets" aria-selected="false">🕸️ Сети агентов<small id="n-n"></small></button></div>
+<p class="noa-cat-sub" id="sub"></p>
+<div class="noa-cat-tools"><input id="q" type="search" placeholder="Поиск по названию и описанию" aria-label="Поиск"></div>
+<div id="chips" class="noa-cat-chips" role="group" aria-label="Категории"></div><p id="count" class="noa-cat-status"></p>
+<div id="list" class="noa-cat-grid"></div><p id="status" class="noa-cat-status" role="status"></p>
+</main><script>(function () {
+  'use strict';
+  var list = document.getElementById('list'), status = document.getElementById('status'), q = document.getElementById('q'), chips = document.getElementById('chips'), count = document.getElementById('count'), sub = document.getElementById('sub'), cur = '', tab = 'modules', mods = [];
+  function say(t) { status.textContent = t || ''; }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  var INST = '/api/modules/install/';
+  function ijs(u, o) { o = o || {}; o.credentials = 'same-origin'; return fetch(u, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || d.error) throw new Error(d.error || ('HTTP ' + r.status)); return d; }); }); }
+  function ipost(a, b) { return ijs(INST + a, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); }
+  function iwait(id, onp) {
+    return new Promise(function (ok, bad) {
+      (function tick() {
+        ijs(INST + 'jobs/' + encodeURIComponent(id)).then(function (j) {
+          if (onp) onp(j);
+          if (j.state === 'done') ok(j.result || {}); else if (j.state === 'error') bad(new Error(j.error || 'Ошибка установки')); else setTimeout(tick, 600);
+        }).catch(bad);
+      })();
+    });
+  }
+  function openBtn(acts, m) {
+    acts.textContent = '';
+    var o = el('a', 'Открыть', 'noa-cat-btn'); o.href = '/modules/view.html?id=' + encodeURIComponent(m.id); acts.appendChild(o);
+  }
+  function addInstall(acts, m) {
+    var b = el('button', 'Установить', 'noa-cat-btn'); b.type = 'button'; acts.appendChild(b);
+    var url = location.origin + '/catalog/pkg/' + encodeURIComponent(m.id) + '.age';
+    function busy(t) { b.disabled = true; b.textContent = ''; b.appendChild(el('span', '', 'noa-spin')); b.appendChild(document.createTextNode(t)); }
+    function reset(msg) { acts.textContent = ''; addInstall(acts, m); say(msg); }
+    b.onclick = function () {
+      busy('Проверка…'); say('');
+      ipost('inspect', { url: url }).then(function (r) { return iwait(r.job, function (j) { busy('Проверка…' + (j.progress ? ' ' + Math.round(j.progress) + '%' : '')); }); }).then(function (res) {
+        var man = (res.manifest && res.manifest.module) || {};
+        var perms = res.manifest && res.manifest.permissions;
+        var pt = perms ? JSON.stringify(perms) : '';
+        acts.textContent = '';
+        if (pt && pt !== '{}' && pt !== '[]') acts.appendChild(el('small', 'Права: ' + pt.slice(0, 200)));
+        var go = el('button', 'Принять и установить', 'noa-cat-btn'); go.type = 'button';
+        var no = el('button', 'Отмена', 'noa-cat-btn alt'); no.type = 'button';
+        no.onclick = function () { reset(''); };
+        go.onclick = function () {
+          acts.textContent = ''; b = el('button', '', 'noa-cat-btn'); b.type = 'button'; acts.appendChild(b); busy('Установка…');
+          ipost('confirm', { token: res.token }).then(function (r) { return iwait(r.job, function (j) { busy('Установка…' + (j.progress ? ' ' + Math.round(j.progress) + '%' : '')); }); }).then(function () {
+            m.status = 'installed'; openBtn(acts, m); say('Модуль «' + (man.name || m.name) + '» установлен.');
+          }).catch(function (e) { reset('Не удалось установить: ' + e.message); });
+        };
+        acts.appendChild(go); acts.appendChild(no);
+      }).catch(function (e) { reset('Не удалось проверить модуль: ' + e.message); });
+    };
+  }
+
+  var ICON = { 'ИИ': '🧠', 'Агенты и сессии': '🤖', 'Промпты': '💬', 'Токены и стоимость': '🔢', 'Данные для ИИ': '🗂️', 'Качество ИИ': '📝', 'Безопасность': '🛡️', 'Задачи и заметки': '📋', 'Мониторинг': '📈', 'Обучение и студия': '🎓', 'Инструменты разработчика': '🧰', 'Интерфейс': '🎛️' };
+  var ORDER = Object.keys(ICON);
+  var THEMES = [
+    { id: 'matrix', n: 'Матрица', d: 'Встроенная тема платформы: зелёный код на тёмном; в светлом режиме — «Светлая Матрица».', sw: [['#050b07', '#58f09a'], ['#eef7f0', '#0b7a3a']], tag: 'по умолчанию' },
+    { id: 'geo', n: 'Гео', d: 'Карта и погода: небо, облака, дождь/снег по реальной погоде (модуль «Погода»).', sw: [['#0b1a2a', '#6ec1ff'], ['#e8f3fb', '#1b6fb0']], tag: '+ погода' },
+    { id: 'brazilpasport', n: 'Brasil passport', d: 'Паспортная тема: бразильская палитра, штампы и виз-страницы.', sw: [['#07170f', '#f4d03f'], ['#f6f1de', '#0a6b3a']], tag: 'тема канала' }];
+  var AGENTS = [
+    { n: 'Редактор переводов', d: 'Шаблон агента: вычитка и правка субтитров/текста по глоссарию.', c: 'Студия', i: '📝' },
+    { n: 'Помощник по заданиям', d: 'Шаблон агента: принимает задания студии, ведёт очередь и отчёты.', c: 'Студия', i: '🎬' },
+    { n: 'Ревьюер кода', d: 'Шаблон агента: проверяет изменения, ищет ошибки, пишет короткий отчёт.', c: 'Разработка', i: '🔍' },
+    { n: 'Архивариус знаний', d: 'Шаблон агента: консультирует по правилам и истории проекта.', c: 'Знания', i: '🗄️' }];
+  // Сети в каталог автоматически не попадают (решение владельца 26.10): только опубликованные как .age-пакеты.
+  var NETS = [];
+  function pick(label, done, fn) {
+    var w = el('div', '', 'noa-cat-actions'), b = el('button', label, 'noa-cat-btn'); b.type = 'button';
+    b.addEventListener('click', function () { try { fn(); b.textContent = done; b.disabled = true; w.appendChild(Object.assign(el('a', 'На главную', 'noa-cat-btn'), { href: '/' })); } catch (e) { b.textContent = 'Не удалось'; } });
+    w.appendChild(b); return w;
+  }
+  var SUBS = { modules: 'Модули для работы с ИИ и платформой. Установка — прямо здесь.', themes: 'Тема задаёт оформление всей платформы. У каждой — светлый и тёмный режим.', agents: 'Готовые шаблоны агентов: роль и инструкции.', nets: 'Сети агентов: готовые группы агентов, работающих вместе.', tools: 'Инструменты платформы. Экспорт — зашифрованный .age, импорт — по коду AGE1./AGE2. или из файла .age.' };
+  function pcard(n, d, tags, ico, extra) {
+    var a = el('article', '', 'noa-cat-card'); a.appendChild(el('h2', ico + ' ' + n)); a.appendChild(el('p', d)); if (extra) a.appendChild(extra);
+    var g = el('div', '', 'noa-cat-tags'); tags.forEach(function (x) { g.appendChild(el('span', x)); }); a.appendChild(g); return a;
+  }
+  function renderOther() {
+    var s = q.value.trim().toLowerCase(); list.textContent = ''; say(''); chips.textContent = ''; count.textContent = ''; sub.textContent = SUBS[tab];
+    list.appendChild(el('p', 'Превью: содержимое раздела в наполнении, примерные данные.', 'noa-cat-preview'));
+    var ok = function (x) { return !s || (x.n + x.d).toLowerCase().indexOf(s) >= 0; };
+    if (tab === 'themes') THEMES.filter(ok).forEach(function (t) {
+      var sw = el('div', '', 'noa-cat-sw'); t.sw.forEach(function (p, i) { var b = el('i', i ? 'светлая' : 'тёмная'); b.style.background = p[0]; b.style.color = p[1]; sw.appendChild(b); });
+      sw.appendChild(pick('Применить', '✓ Применена', function () { localStorage.setItem('noa-theme-variant', t.id); }));
+      list.appendChild(pcard(t.n, t.d, ['Тема', t.tag], '🎨', sw));
+    });
+    else if (tab === 'agents') AGENTS.filter(ok).forEach(function (a) { list.appendChild(pcard(a.n, a.d, ['Агент', a.c], a.i)); });
+    else NETS.filter(ok).forEach(function (a) { list.appendChild(pcard(a.n, a.d, ['Сеть', a.c], a.i, pick('Выбрать сеть', '✓ Выбрана', function () { localStorage.setItem('selectedProject', a.id); }))); });
+  }
+
+  // Вкладка «Инструменты» (макет). Список — записи /api/catalog с kind === 'tool'; пока их нет, показываются примеры-заглушки.
+  var TOOL_STUBS = [
+    { id: '', name: 'Пример инструмента', version: '0.0.0', description: 'Заглушка: здесь появятся инструменты, опубликованные в каталоге.', author: 'автор', stub: true }];
+  function toolRows() { var r = mods.filter(function (m) { return m.kind === 'tool'; }); return r.length ? r : TOOL_STUBS; }
+  function importBox() {
+    var box = el('section', '', 'noa-cat-card'); box.appendChild(el('h2', '📥 Импорт инструмента'));
+    box.appendChild(el('p', 'Вставьте код (AGE1. или AGE2.) или выберите файл .age. Установка идёт штатным путём с проверкой подписи.'));
+    var ta = el('textarea'); ta.rows = 3; ta.placeholder = 'AGE2.…'; ta.setAttribute('aria-label', 'Код инструмента'); ta.style.width = '100%';
+    var acts = el('div', '', 'noa-cat-acts'), bc = el('button', 'Импорт по коду', 'noa-cat-btn'); bc.type = 'button';
+    var f = el('input'); f.type = 'file'; f.accept = '.age'; f.setAttribute('aria-label', 'Файл .age');
+    var WARN = 'Устанавливается код, который выполняется на сервере. Источнику доверяете?';
+    function done(p) { return p.then(function () { say('Инструмент импортирован. Обновляю список…'); location.hash = 'tools'; setTimeout(function () { location.reload(); }, 600); }).catch(function (e) { say('Не удалось импортировать: ' + e.message); }); }
+    bc.onclick = function () { var c = ta.value.trim(); if (!/^AGE[12]\./.test(c)) { say('Код должен начинаться с AGE1. или AGE2.'); return; } if (!confirm(WARN)) return; done(ijs('/api/modules/install', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: c }) })).then(function () { ta.value = ''; }); };
+    f.onchange = function () { if (!f.files[0]) return; if (!confirm(WARN)) { f.value = ''; return; } done(ijs('/api/modules/install', { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: f.files[0] })); };
+    acts.appendChild(bc); acts.appendChild(f); box.appendChild(ta); box.appendChild(acts); return box;
+  }
+  function renderTools() {
+    var s = q.value.trim().toLowerCase(); list.textContent = ''; say(''); chips.textContent = ''; count.textContent = ''; sub.textContent = SUBS.tools;
+    list.appendChild(importBox());
+    toolRows().filter(function (m) { return !s || (m.name + ' ' + m.description).toLowerCase().indexOf(s) >= 0; }).forEach(function (m) {
+      var card = el('article', '', 'noa-cat-card'), h = el('h2', '🛠️ ' + m.name); h.appendChild(el('small', 'v' + m.version)); card.appendChild(h); card.appendChild(el('p', m.description));
+      var t = el('div', '', 'noa-cat-tags'); t.appendChild(el('span', 'Инструмент')); if (m.author) t.appendChild(el('span', m.author)); card.appendChild(t);
+      var acts = el('div', '', 'noa-cat-acts');
+      var pol = el('select'); pol.setAttribute('aria-label', 'Политика экспорта'); [['one-time', 'одноразовый'], ['reusable', 'многоразовый']].forEach(function (o) { var op = el('option', o[1]); op.value = o[0]; pol.appendChild(op); });
+      var ex = el('a', 'Экспорт .age', 'noa-cat-btn'); ex.download = (m.id || 'tool') + '.age';
+      function up() { ex.href = m.stub ? '#' : '/api/modules/' + encodeURIComponent(m.id) + '/export?policy=' + pol.value; } up(); pol.onchange = up;
+      if (m.stub) { ex.setAttribute('aria-disabled', 'true'); ex.onclick = function (e) { e.preventDefault(); say('Это заглушка: экспорт появится вместе с опубликованными инструментами.'); }; }
+      acts.appendChild(pol); acts.appendChild(ex); card.appendChild(acts); list.appendChild(card);
+    });
+  }
+  function chip(label, val, n) {
+    var b = el('button', label + ' ' + n, 'noa-cat-chip'); b.type = 'button'; b.setAttribute('aria-pressed', String(cur === val));
+    b.addEventListener('click', function () { cur = val; render(); }); return b;
+  }
+  function drawChips() {
+    chips.textContent = '';
+    var by = {}; mods.forEach(function (m) { by[m.category] = (by[m.category] || 0) + 1; });
+    chips.appendChild(chip('Все', '', mods.length));
+    Object.keys(by).sort(function (a, b) { var x = ORDER.indexOf(a), y = ORDER.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || by[b] - by[a]; }).forEach(function (c) { chips.appendChild(chip((ICON[c] || '📦') + ' ' + c, c, by[c])); });
+  }
+  function render() {
+    if (tab === 'tools') { renderTools(); return; }
+    if (tab !== 'modules') { renderOther(); return; }
+    sub.textContent = SUBS.modules; drawChips();
+    var s = q.value.trim().toLowerCase(); list.textContent = ''; say('');
+    var rows = mods.filter(function (m) { return (!cur || m.category === cur) && (!s || (m.name + ' ' + m.description + ' ' + m.category).toLowerCase().indexOf(s) >= 0); });
+    rows.sort(function (a, b) { var x = ORDER.indexOf(a.category), y = ORDER.indexOf(b.category); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || (a.category < b.category ? -1 : a.category > b.category ? 1 : 0); });
+    count.textContent = 'Показано: ' + rows.length + ' из ' + mods.length;
+    var last = null;
+    rows.forEach(function (m) {
+      if (m.category !== last) { last = m.category; var gh = el('div', '', 'noa-cat-group'); gh.appendChild(el('h2', (ICON[m.category] || '📦') + ' ' + m.category)); gh.appendChild(el('span', String(rows.filter(function (r) { return r.category === m.category; }).length))); list.appendChild(gh); }
+      var card = el('article', '', 'noa-cat-card'), h = el('h2', m.name);
+      h.appendChild(el('small', 'v' + m.version)); card.appendChild(h); card.appendChild(el('p', m.description));
+      var t = el('div', '', 'noa-cat-tags'); t.appendChild(el('span', m.category));
+      t.appendChild(el('span', m.status === 'installed' ? 'установлен' : 'доступен', m.status === 'installed' ? 'noa-cat-on' : ''));
+      card.appendChild(t);
+      var acts = el('div', '', 'noa-cat-acts'); card.appendChild(acts);
+      if (m.status === 'installed') {
+        var b = el('button', '✓ Установлено', 'noa-cat-btn ok'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+        b.onclick = function () {
+          if (acts.children.length > 1) { while (acts.children.length > 1) acts.removeChild(acts.lastChild); b.setAttribute('aria-expanded', 'false'); return; }
+          b.setAttribute('aria-expanded', 'true');
+          var o = el('a', 'Открыть', 'noa-cat-btn alt'); o.href = '/modules/view.html?id=' + encodeURIComponent(m.id); acts.appendChild(o);
+          if (!m.builtin) {
+            var d = el('button', 'Удалить', 'noa-cat-btn alt del'); d.type = 'button';
+            d.onclick = function () {
+              if (!confirm('Удалить модуль «' + m.name + '»?')) return;
+              fetch('/api/modules/' + encodeURIComponent(m.id), { method: 'DELETE', credentials: 'same-origin' }).then(function (r) {
+                if (!r.ok) throw 0; m.status = 'available'; render(); say('Модуль «' + m.name + '» удалён.');
+              }).catch(function () { say('Не удалось удалить.'); });
+            };
+            acts.appendChild(d);
+          }
+        };
+        acts.appendChild(b);
+      } else {
+        addInstall(acts, m);
+      }
+      list.appendChild(card);
+    });
+    if (!list.children.length) say('Ничего не найдено.');
+  }
+  try {
+    fetch('/api/catalog', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { modules: [] }; }).catch(function () { return { modules: [] }; }).then(function (d) {
+      mods = Array.isArray(d.modules) ? d.modules : [];
+      return fetch('/api/modules', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : { modules: [] }; }).catch(function () { return { modules: [] }; }).then(function (live) {
+        var by = {}; (live.modules || []).forEach(function (x) { by[x.id] = x; });
+        mods.forEach(function (m) { var x = by[m.id]; if (x) { m.status = 'installed'; m.builtin = !!x.builtin; } else if (live.modules && live.modules.length) m.status = 'available'; });
+      });
+    }).then(function () {
+      document.getElementById('n-m').textContent = mods.filter(function (m) { return m.kind !== 'tool'; }).length; document.getElementById('n-tl').textContent = mods.filter(function (m) { return m.kind === 'tool'; }).length;
+      render();
+    }).catch(function () { say('Каталог недоступен.'); });
+  } catch (e) { say('Каталог недоступен.'); }
+  q.addEventListener('input', render);
+  document.getElementById('n-t').textContent = THEMES.length; document.getElementById('n-a').textContent = AGENTS.length; document.getElementById('n-n').textContent = NETS.length; document.getElementById('n-tl').textContent = mods.filter(function (m) { return m.kind === 'tool'; }).length;
+  document.querySelectorAll('.noa-cat-tab').forEach(function (b) { b.addEventListener('click', function () { tab = b.dataset.t; document.querySelectorAll('.noa-cat-tab').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); q.value = ''; try { history.replaceState(null, '', '#' + tab); } catch (e) {} chips.hidden = tab !== 'modules'; count.hidden = tab !== 'modules'; render(); }); });
+  var hb = document.querySelector('.noa-cat-tab[data-t="' + location.hash.slice(1) + '"]'); if (hb) hb.click();
+})();
+</script></body></html>

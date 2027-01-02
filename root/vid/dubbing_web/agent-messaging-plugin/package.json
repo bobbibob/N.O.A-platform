@@ -1,0 +1,6 @@
+{
+  "name": "alina-web-agent-messaging",
+  "private": true,
+  "type": "module",
+  "main": "index.js"
+}

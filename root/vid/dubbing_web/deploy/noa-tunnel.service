@@ -1,0 +1,18 @@
+[Unit]
+Description=N.O.A persistent ngrok HTTPS endpoint
+Wants=network-online.target noa-web.service
+After=network-online.target noa-web.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/noa/dubbing_web
+ExecStart=/usr/bin/node /opt/noa/dubbing_web/ngrok-start.mjs
+Restart=always
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

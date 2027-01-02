@@ -1,0 +1,452 @@
+{
+  "main_id": "ses_sample_main",
+  "main_title": "Демо-агент 00 (главный)",
+  "sessions": [
+    {
+      "id": "ses_sample_main",
+      "title": "Демо-агент 00 (главный)",
+      "kind": "agent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "a7564468-af07-4a47-bb51-7e58c431c943",
+      "main": true,
+      "isAgentMain": true
+    },
+    {
+      "id": "ses_sample_s01",
+      "title": "Демо-подагент 01",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "opencode",
+      "icon_id": "9b6ef05e-a042-4e42-a4d3-6550392775d7",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s02",
+      "title": "Демо-подагент 02",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "opencode",
+      "icon_id": "b2d6b85f-5652-4c77-9c5c-4e5c0f2f79fc",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s03",
+      "title": "Демо-подагент 03",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "80a2f987-a6c6-4464-9bee-06a8200eed33",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s04",
+      "title": "Демо-подагент 04",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "claude",
+      "icon_id": "62b1f49e-5b45-4a7b-ac66-5c91465f11f0",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s05",
+      "title": "Демо-подагент 05",
+      "kind": "subagent",
+      "status": "approval",
+      "engine": "claude",
+      "icon_id": "4a0a1310-fe5d-4307-9c60-5c92171b2586",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s06",
+      "title": "Демо-подагент 06",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "opencode",
+      "icon_id": "86e085a3-43a3-4d7e-b3f8-e50e934702f0",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s07",
+      "title": "Демо-подагент 07",
+      "kind": "subagent",
+      "status": "queued",
+      "engine": "opencode",
+      "icon_id": "29cafdcc-561c-43c8-96df-0e5ec08c2840",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s08",
+      "title": "Демо-подагент 08",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "claude",
+      "icon_id": "0d18a6fc-78b2-48c8-9d5d-bb6a57ca5a31",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s09",
+      "title": "Демо-подагент 09",
+      "kind": "subagent",
+      "status": "approval",
+      "engine": "claude",
+      "icon_id": "b402d97a-33d0-4c12-b34c-90e465271593",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s10",
+      "title": "Демо-подагент 10",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "claude",
+      "icon_id": "d9d031cc-5a63-452c-b89f-8d655166d4ef",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s11",
+      "title": "Демо-подагент 11",
+      "kind": "subagent",
+      "status": "approval",
+      "engine": "opencode",
+      "icon_id": "790d26db-1bc2-4904-b631-2ec45df230d7",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s12",
+      "title": "Демо-подагент 12",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "2422e0ff-0640-4c91-bc8f-191ca9fa08e8",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s13",
+      "title": "Демо-подагент 13",
+      "kind": "subagent",
+      "status": "approval",
+      "engine": "opencode",
+      "icon_id": "2b05daed-c7cb-4630-92a2-4d27d698ccea",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s14",
+      "title": "Демо-подагент 14",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "3bd18b3e-5c43-4281-ad66-92795bb76d27",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s15",
+      "title": "Демо-подагент 15",
+      "kind": "subagent",
+      "status": "queued",
+      "engine": "claude",
+      "icon_id": "0481ad07-2d53-4c72-87ac-30ff69906aba",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s16",
+      "title": "Демо-подагент 16",
+      "kind": "subagent",
+      "status": "approval",
+      "engine": "opencode",
+      "icon_id": "33d657f7-1696-449e-af9e-ee8ad4ae7a33",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s17",
+      "title": "Демо-подагент 17",
+      "kind": "subagent",
+      "status": "running",
+      "engine": "opencode",
+      "icon_id": "614750e2-fb88-42fc-93f0-6bdfe0010b3b",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s18",
+      "title": "Демо-подагент 18",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "d72c5efd-f399-415f-a8be-43d4644e08ee",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s19",
+      "title": "Демо-подагент 19",
+      "kind": "subagent",
+      "status": "idle",
+      "engine": "claude",
+      "icon_id": "61dbb24a-5ab2-49bd-864e-7f7571772b01",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_s20",
+      "title": "Демо-подагент 20",
+      "kind": "subagent",
+      "status": "queued",
+      "engine": "claude",
+      "icon_id": "5583e6c8-d369-47db-957d-0e77226e8348",
+      "main": false,
+      "isAgentMain": false,
+      "parent_id": "ses_sample_main",
+      "parent_title": "Демо-агент 00 (главный)"
+    },
+    {
+      "id": "ses_sample_a01",
+      "title": "Демо-агент 01",
+      "kind": "agent",
+      "status": "running",
+      "engine": "claude",
+      "icon_id": "32c25b94-8066-47f4-87ba-86a8c6370de3",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a02",
+      "title": "Демо-агент 02",
+      "kind": "agent",
+      "status": "running",
+      "engine": "opencode",
+      "icon_id": "a6e9c516-cabb-41ec-9080-ae10eaa2e6ef",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a03",
+      "title": "Демо-агент 03",
+      "kind": "agent",
+      "status": "approval",
+      "engine": "claude",
+      "icon_id": "58490f44-b146-4bef-b32b-5fe447bfa5e8",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a04",
+      "title": "Демо-агент 04",
+      "kind": "agent",
+      "status": "approval",
+      "engine": "claude",
+      "icon_id": "d8bcfdf2-7932-40f9-ac69-14ec77baef84",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a05",
+      "title": "Демо-агент 05",
+      "kind": "agent",
+      "status": "queued",
+      "engine": "opencode",
+      "icon_id": "e3cd713b-813a-42ee-a505-cd657d2f12da",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a06",
+      "title": "Демо-агент 06",
+      "kind": "agent",
+      "status": "approval",
+      "engine": "claude",
+      "icon_id": "50745c86-1710-4cae-9fb9-bb0f5f7e71d5",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a07",
+      "title": "Демо-агент 07",
+      "kind": "agent",
+      "status": "queued",
+      "engine": "claude",
+      "icon_id": "b0027308-67aa-48bc-932d-9c04132ab4b0",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a08",
+      "title": "Демо-агент 08",
+      "kind": "agent",
+      "status": "running",
+      "engine": "claude",
+      "icon_id": "e2be51f0-c3e8-499c-b3b7-332932ff285a",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a09",
+      "title": "Демо-агент 09",
+      "kind": "agent",
+      "status": "running",
+      "engine": "claude",
+      "icon_id": "a3b80294-1037-4b06-9dec-55a78af5cd35",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_a10",
+      "title": "Демо-агент 10",
+      "kind": "agent",
+      "status": "idle",
+      "engine": "opencode",
+      "icon_id": "50736fd9-8e4e-4bdb-b5f6-37d4fcf7d715",
+      "main": false,
+      "isAgentMain": false
+    },
+    {
+      "id": "ses_sample_c01",
+      "title": "Демо-чат 01",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "86b8703f-b047-49a2-a730-169e166447dd"
+    },
+    {
+      "id": "ses_sample_c02",
+      "title": "Демо-чат 02",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "00589fec-4616-4484-8f8a-24a71f1b7171"
+    },
+    {
+      "id": "ses_sample_c03",
+      "title": "Демо-чат 03",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "542a85d2-82bc-4d52-8580-5a98ea815b63"
+    },
+    {
+      "id": "ses_sample_c04",
+      "title": "Демо-чат 04",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "285515b5-8d3d-4544-8cf1-03e67dbeb24c"
+    },
+    {
+      "id": "ses_sample_c05",
+      "title": "Демо-чат 05",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "3b49e4f8-5ef4-4f2d-ac35-7ee3c65b15ae"
+    },
+    {
+      "id": "ses_sample_c06",
+      "title": "Демо-чат 06",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "3521a90a-805e-4145-98f7-5844a6cabffe"
+    },
+    {
+      "id": "ses_sample_c07",
+      "title": "Демо-чат 07",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "1468542b-1226-4840-8f2d-46a0077dad95"
+    },
+    {
+      "id": "ses_sample_c08",
+      "title": "Демо-чат 08",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "6de0295e-797f-45bc-ae22-2af9d6aca9b5"
+    },
+    {
+      "id": "ses_sample_c09",
+      "title": "Демо-чат 09",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "8af42b28-1ee8-4791-9552-eb1a3820e2bd"
+    },
+    {
+      "id": "ses_sample_c10",
+      "title": "Демо-чат 10",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "d76615fa-3b07-46c2-86a1-b76e1c117f15"
+    },
+    {
+      "id": "ses_sample_c11",
+      "title": "Демо-чат 11",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "fad31853-f367-475e-aae9-9195dd10eaa5"
+    },
+    {
+      "id": "ses_sample_c12",
+      "title": "Демо-чат 12",
+      "kind": "chat",
+      "status": null,
+      "engine": null,
+      "icon_id": "9f0d8674-ada6-4d3d-8239-e5c791d3d014"
+    }
+  ]
+}

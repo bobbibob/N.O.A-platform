@@ -1,0 +1,53 @@
+/* Shared task-progress banner render (#45 unification): overall bar, group rows with «＋», items,
+   cover «🖼» and play buttons, full-size cover viewer. Used by tasks.js's #tasks-drawer cards and
+   public-task.js's /share page — NOT rendered in chat.js/rooms. */
+.task-progress{margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.task-progress-overall{display:flex;align-items:center;gap:8px}
+.task-bar{position:relative;flex:1;min-width:48px;height:8px;border-radius:999px;background:var(--soft,#eef2ea);border:1px solid var(--line);overflow:hidden}
+.task-bar>i{position:absolute;inset:0 auto 0 0;background:var(--green,#2c6045);border-radius:inherit}
+.task-progress-overall .task-bar{height:10px}
+.task-pct{font-size:11px;font-variant-numeric:tabular-nums;min-width:34px;text-align:right;color:var(--ink)}
+.task-bar-none{flex:1}
+.task-groups{display:flex;flex-direction:column;gap:4px}
+.task-group-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.task-group-toggle{appearance:none;width:24px;height:24px;flex-shrink:0;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--green,#2c6045);font-size:14px;line-height:1;cursor:pointer;padding:0}
+.task-group-toggle:focus-visible{outline:3px solid #a1bd8b;outline-offset:2px}
+.task-group-toggle-none{width:24px;flex-shrink:0}
+.task-group-title{flex:0 1 40%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.task-group-state{font-size:10px;color:var(--muted);white-space:nowrap}
+.task-group-count{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.task-group-count b{color:var(--ink);font-weight:600}
+.task-group-recent{font-size:10px;font-weight:700;white-space:nowrap;color:#1a7f3c;background:color-mix(in srgb,#2fbf5f 18%,transparent);border:1px solid color-mix(in srgb,#2fbf5f 45%,transparent);border-radius:999px;padding:1px 6px;line-height:1.4}
+html[data-page-theme=matrix] .task-group-recent{color:#9bf0bd;background:color-mix(in srgb,#2fbf5f 22%,transparent);border-color:color-mix(in srgb,#2fbf5f 55%,transparent)}
+.task-items{list-style:none;margin:4px 0 6px 32px;padding:0;display:flex;flex-direction:column;gap:3px}
+.task-item{display:grid;grid-template-columns:minmax(60px,30%) 1fr 34px auto;align-items:center;gap:3px 8px;font-size:11px}
+.task-item .task-bar{height:6px}
+.task-item .task-bar-none{grid-column:2 / 4}
+.task-item-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-item-status{color:var(--muted);white-space:nowrap;min-width:0}
+.task-item-note{grid-column:1 / -1;color:var(--muted);font-size:10px;padding-left:4px}
+html[data-page-theme=matrix] .task-bar{background:color-mix(in srgb,var(--mx-accent,#7cc49a) 12%,transparent);border-color:color-mix(in srgb,var(--mx-accent,#7cc49a) 35%,transparent)}
+html[data-page-theme=matrix] .task-bar>i{background:var(--mx-accent,#7cc49a);box-shadow:0 0 6px color-mix(in srgb,var(--mx-accent,#7cc49a) 60%,transparent)}
+html[data-page-theme=matrix] .task-group-toggle{color:var(--mx-accent,#7cc49a);border-color:color-mix(in srgb,var(--mx-accent,#7cc49a) 40%,transparent)}
+html[data-page-theme=matrix] .task-pct{color:#d5e6dc}
+@media(max-width:600px){
+  .task-group-row{flex-wrap:wrap}
+  .task-group-title{flex:1 1 60%}
+  .task-group-row .task-bar{flex-basis:100%;order:5;margin-left:32px}
+  .task-group-row .task-pct{order:4}
+  .task-items{margin-left:16px}
+}
+.task-cover{appearance:none;flex-shrink:0;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:13px;line-height:1;cursor:pointer}
+.task-item .task-cover{width:20px;height:20px;font-size:11px;margin-right:4px;vertical-align:middle}
+.task-cover:focus-visible{outline:3px solid #a1bd8b;outline-offset:2px}
+.cover-viewer{padding:0;border:0;background:transparent;max-width:96vw;max-height:92vh;overflow:visible}
+.cover-viewer::backdrop{background:#000000cc}
+.cover-viewer figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cover-viewer img{display:block;max-width:96vw;max-height:80vh;width:auto;height:auto;border-radius:8px;box-shadow:0 6px 30px #000a;background:#111}
+.cover-viewer figcaption{color:#fff;font-size:14px;text-align:center;max-width:90vw}
+.cover-viewer-close{position:fixed;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:24px;cursor:pointer}
+html[data-page-theme=matrix] .task-cover{border-color:color-mix(in srgb,var(--mx-accent,#7cc49a) 40%,transparent)}
+
+.task-play{appearance:none;flex-shrink:0;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:12px;line-height:1;cursor:pointer;margin-left:4px}
+.task-item .task-play{width:20px;height:20px;font-size:10px;margin-right:4px;vertical-align:middle}
+.task-play:focus-visible{outline:3px solid #a1bd8b;outline-offset:2px}

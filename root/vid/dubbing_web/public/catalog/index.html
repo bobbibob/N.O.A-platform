@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b2420">
+  <title>Каталог DeepSeek Harness · Novus Ordo Agentum</title>
+  <link rel="icon" type="image/svg+xml" href="./logo-seal.svg">
+  <link rel="stylesheet" href="/modules-theme.css">
+  <script src="/modules-theme.js"></script>
+  <link rel="stylesheet" href="./deepseek-plugins.css">
+  <script src="./deepseek-plugins.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Главная — Novus Ordo Agentum">
+      <img src="./logo-seal.svg" width="72" height="72" alt="Novus Ordo Agentum">
+      <span><b>NOVUS ORDO AGENTUM</b><small>Око сети · каталог расширений</small></span>
+    </a>
+    <a class="back" href="/">← На главную</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> DEEPSEEK HARNESS · PLUGIN INDEX</p>
+        <h1 id="page-title">Вся экосистема.<br><em>Без догадок.</em></h1>
+        <p class="lead">Официальные компоненты DeepSeek Harness и сторонние плагины из открытых GitHub-каталогов. Каждая карточка ведёт к исходному коду.</p>
+      </div>
+      <dl class="stats" aria-label="Статистика каталога">
+        <div><dt id="stat-total">—</dt><dd>всего позиций</dd></div>
+        <div><dt id="stat-official">—</dt><dd>официальных</dd></div>
+        <div><dt id="stat-community">—</dt><dd>community</dd></div>
+        <div><dt id="stat-categories">—</dt><dd>категории</dd></div>
+      </dl>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div><p class="kicker">РЕЕСТР</p><h2 id="catalog-title">Плагины и компоненты</h2></div>
+        <p id="updated" class="updated">Обновление источников…</p>
+      </div>
+
+      <div class="controls" aria-label="Фильтры каталога">
+        <label class="search"><span>Поиск</span><input id="search" type="search" autocomplete="off" placeholder="Название, назначение, категория…"><kbd>/</kbd></label>
+        <fieldset class="source-filter"><legend>Источник</legend>
+          <button type="button" data-source="all" aria-pressed="true">Все</button>
+          <button type="button" data-source="official" aria-pressed="false"><i class="dot official"></i>Официальные</button>
+          <button type="button" data-source="community" aria-pressed="false"><i class="dot community"></i>Community</button>
+        </fieldset>
+        <label class="select"><span>Категория</span><select id="category"><option value="all">Все категории</option></select></label>
+        <label class="select sort"><span>Сортировка</span><select id="sort"><option value="name">По названию</option><option value="category">По категории</option><option value="source">Сначала официальные</option></select></label>
+        <div class="controls-actions"><button id="mine" class="reset" type="button" aria-pressed="false" title="Показать только уже установленные плагины">Мои</button><button id="reset" class="reset" type="button">Сбросить</button></div>
+      </div>
+
+      <div class="result-line"><p id="result-count" role="status">Загружаем каталог…</p><p>Показаны только ссылки на исходники · установка не выполняется</p></div>
+      <div id="plugin-list" class="plugin-list" aria-live="polite" aria-busy="true"></div>
+      <nav id="pagination" class="pagination" aria-label="Страницы каталога" hidden>
+        <button id="prev" type="button">← Назад</button><span id="page-label"></span><button id="next" type="button">Далее →</button>
+      </nav>
+      <div id="empty" class="empty" hidden><b>Ничего не найдено</b><p>Измените запрос или сбросьте фильтры.</p></div>
+      <div id="load-error" class="empty error" hidden><b>Каталог не загрузился</b><p>Проверьте, что рядом со страницей доступен файл <code>deepseek-plugins-data.json</code>.</p></div>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <p class="kicker">ПРОИСХОЖДЕНИЕ ДАННЫХ</p><h2 id="sources-title">Проверяемые источники</h2>
+      <div id="source-links" class="source-links"></div>
+    </section>
+  </main>
+
+  <footer><img src="./logo-seal.svg" width="54" height="54" alt=""><p><b>NOVUS ORDO AGENTUM</b><br>Каталог DeepSeek Harness · ссылки ведут на внешние GitHub-репозитории</p></footer>
+  <noscript><p class="noscript">Для поиска и фильтрации каталога нужен JavaScript.</p></noscript>
+</body>
+</html>

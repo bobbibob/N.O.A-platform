@@ -1,0 +1,14 @@
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import assert from 'node:assert/strict';
+import { createModulesWeb } from './modules-web.mjs';
+const home = fs.mkdtempSync(path.join(os.tmpdir(), 'mw-')); const h = createModulesWeb({ home });
+const out = []; const res = { writeHead: (c, hd) => out.push([c, hd]), end() {} };
+const send = (r, c, b) => out.push([c, b]); const req = (u, accept = '', method = 'GET') => ({ method, headers: { accept }, url: u });
+assert.equal(h.gate(req('/api/vps'), res, '/api/vps', { send }), false);
+await h(Object.assign(req('/api/modules/cpu/disable'), { method: 'POST' }), res, '/api/modules/cpu/disable', { send, body: async () => ({}) });
+out.length = 0;
+assert.equal(h.gate(req('/api/vps'), res, '/api/vps', { send }), true); assert.equal(out[0][0], 403);
+assert.equal(h.gate(req('/vps.js'), res, '/vps.js', { send }), true);
+assert.equal(h.gate(req('/api/links'), res, '/api/links', { send }), false);
+await h(Object.assign(req('/api/modules/teach/disable'), { method: 'POST' }), res, '/api/modules/teach/disable', { send, body: async () => ({}) });
+out.length = 0; h.gate(req('/teach/', 'text/html'), res, '/teach/', { send }); assert.equal(out[0][0], 302);
+console.log('gate ok');

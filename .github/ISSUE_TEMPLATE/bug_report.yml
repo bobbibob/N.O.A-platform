@@ -1,0 +1,43 @@
+name: Ошибка / Bug report
+description: Что-то работает не так / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не публикуйте пароли, токены, ключи API и адреса своих серверов. Уязвимости — только через [закрытое сообщение](https://github.com/bobbibob/N.O.A-platform/security/advisories/new).
+        Do not post passwords, tokens, API keys or your server addresses. Report vulnerabilities privately.
+  - type: dropdown
+    id: install
+    attributes:
+      label: Способ установки / Install method
+      options: [get.sh (одна команда / one command), install.sh из релиза / from release, Docker (macOS / Windows), Другое / Other]
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes:
+      label: ОС и версия / OS and version
+      placeholder: Ubuntu 24.04 x86_64
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Версия пакета или коммит / Package version or commit
+      placeholder: v0.1.0 / 16ab27b
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги / Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидалось и получилось / Expected vs actual
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи / Logs
+      description: Вывод установщика или `journalctl -u noa-web -n 50` (без секретов) / installer output or `journalctl -u noa-web -n 50` (no secrets)
+      render: text

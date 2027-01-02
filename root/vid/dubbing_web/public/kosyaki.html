@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- техник 30.12 (задача владельца через координатора): вкладка «Косяки». Данные — GET /api/kosyaki, обновление раз в 60 с. -->
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Косяки — Novus Ordo Agentum</title>
+<link rel="stylesheet" href="/kosyaki.css?v=1">
+</head>
+<body class="viz-root">
+<header class="kz-head">
+  <a class="kz-home" href="/" title="На главную">← Панель</a>
+  <h1>Статистика косяков</h1>
+  <label class="kz-filter">Отдел
+    <select id="kz-dept"><option value="">Все отделы</option></select>
+  </label>
+  <span id="kz-updated" class="kz-muted" role="status">Загрузка…</span>
+</header>
+<main>
+  <section class="kz-tiles" id="kz-tiles"></section>
+  <section class="kz-card">
+    <h2>Косяки по дням за 14 дней</h2>
+    <div class="kz-legend" id="kz-legend"></div>
+    <div class="kz-chart" id="kz-chart"></div>
+    <details><summary>Таблица</summary><div id="kz-chart-table"></div></details>
+  </section>
+  <div class="kz-grid">
+    <section class="kz-card"><h2>Топ-5 агентов за 7 дней</h2><ol class="kz-top" id="kz-top-agents"></ol></section>
+    <section class="kz-card"><h2>Топ-5 категорий за 7 дней</h2><ol class="kz-top" id="kz-top-cats"></ol></section>
+  </div>
+  <section class="kz-card">
+    <h2>Счётчик по агентам</h2>
+    <p class="kz-muted">Снятые косяки и служебные записи не считаются. При 3 косяках — дообучение (правило владельца от 26.12: не удалять, а дообучать).</p>
+    <div id="kz-agents"></div>
+  </section>
+  <section class="kz-card">
+    <h2>Последние 20 записей</h2>
+    <div id="kz-recent"></div>
+  </section>
+  <h2 class="kz-block">Платформа</h2>
+  <section class="kz-tiles" id="kz-p-tiles"></section>
+  <section class="kz-card">
+    <h2>Инциденты по дням за 14 дней</h2>
+    <div class="kz-chart" id="kz-p-chart"></div>
+    <details><summary>Таблица</summary><div id="kz-p-chart-table"></div></details>
+  </section>
+  <div class="kz-grid">
+    <section class="kz-card"><h2>Топ причин</h2><ol class="kz-top" id="kz-p-causes"></ol></section>
+    <section class="kz-card"><h2>Последние инциденты</h2><div id="kz-p-recent"></div></section>
+  </div>
+</main>
+<div class="kz-tip" id="kz-tip" hidden></div>
+<script src="/kosyaki.js?v=1"></script>
+</body>
+</html>

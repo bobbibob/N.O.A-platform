@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <script src="/noa-migrate.js?v=1"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Чат команды</title>
+  <link rel="icon" href="/logo-seal-small.svg">
+  <link rel="stylesheet" href="/g/guest.css?v=2">
+  <link rel="stylesheet" href="/restart-overlay.css?v=3">
+  <script src="/g/guest.js?v=3" defer></script>
+  <script src="/restart-overlay.js?v=3" defer></script>
+</head>
+<body>
+  <div id="restart-overlay" hidden aria-hidden="true"><span class="nolg-wrap"><img class="platform-logo nolg-fallback" src="/logo-seal.svg?v=2" width="64" height="64" alt="Novus Ordo Agentum"><span class="nolg hdr" id="restart-overlay-logo" data-nolg aria-hidden="true" hidden></span></span><p id="restart-overlay-text">Перезапуск сервера…</p></div>
+  <header class="g-head">
+    <img class="g-logo" src="/logo-seal-small.svg" alt="Novus Ordo Agentum">
+    <div><h1 id="g-title">Чат</h1><p id="g-members"></p></div>
+  </header>
+  <main id="g-log" aria-live="polite"></main>
+  <form id="g-form" class="g-form">
+    <select id="g-to" aria-label="Кому"><option value="all">Всем</option></select>
+    <textarea id="g-text" rows="2" maxlength="4000" placeholder="Сообщение команде…" required></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+  <p id="g-error" class="g-error" hidden></p>
+</body>
+</html>
